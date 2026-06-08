@@ -22,7 +22,7 @@ const projects = [
   {
     slug: "finance-news-analyzer",
     title: "Finance News Analyzer",
-    type: "RAG + Agent Workflow",
+    type: "RAG workflow",
     deck:
       "Ticker-level news analysis with retrieval, source audit, and short-horizon signal evaluation.",
     image: asset("case-assets/finance/finsight-rag-cover.svg"),
@@ -30,20 +30,20 @@ const projects = [
     artifact: asset("finance-news-demo.html"),
     artifactLabel: "Demo",
     report: asset("case-assets/finance/finsight-final-report.pdf"),
-    tags: ["RAG", "Agents", "Streamlit", "TF-IDF", "Evaluation"],
+    tags: ["RAG", "Streamlit", "TF-IDF", "Evaluation", "Python"],
     stats: [
       ["3", "agent stages"],
       ["TF-IDF", "retrieval"],
       ["5d / 20d", "evaluation"],
     ],
     problem:
-      "Financial news is noisy and changes quickly. A useful tool needs to show sources, uncertainty, and how a signal was produced.",
+      "Financial news is noisy and time-sensitive. I wanted the interface to keep sources, uncertainty, and intermediate reasoning visible.",
     built:
-      "I built a local Streamlit dashboard that ingests ticker-relevant news, retrieves evidence chunks, adds market context, and produces signal packets with citations, confidence, risks, counter-evidence, and an agent trace.",
+      "A local Streamlit dashboard ingests ticker-relevant news, retrieves evidence chunks, adds market context, and produces signal packets with citations, confidence, risks, counter-evidence, and an agent trace.",
     decisions: [
-      "Use TF-IDF retrieval with a keyword fallback so the demo can run locally.",
-      "Separate the workflow into Analyst, Strategist, and Decision stages.",
-      "Show source cards and evaluation results next to the generated signal.",
+      "TF-IDF retrieval with a keyword fallback keeps the demo lightweight.",
+      "The workflow separates evidence collection, strategy notes, and final signal output.",
+      "Source cards and evaluation results sit next to the generated answer.",
     ],
     tradeoffs: [
       "The UI runs locally; a public live demo would need separate Streamlit hosting.",
@@ -83,13 +83,13 @@ const projects = [
       ["2,420", "functional-study rows"],
     ],
     overview:
-      "A practical research tool for lab members who need to search existing gene-level evidence or request new genes for functional cancer-gene review.",
+      "A lab-facing biomedical NLP tool for gene requests, PubMed literature updates, and functional evidence review.",
     problem:
-      "Lab members need a maintainable way to request gene updates and review biomedical evidence from published literature without manually stitching together notebooks, screenshots, and database edits.",
+      "Lab members needed a maintainable way to request gene updates and review biomedical evidence without relying on scattered notebooks, screenshots, or manual database edits.",
     built:
-      "The system connects a password-protected Hugging Face Flask website, a SQLite request queue, Colab/GPU maintenance scripts, PubMed and PMC retrieval, biomedical rules, a BioMistral-assisted classifier, reviewer notes, CSV export, and Google Drive database sync.",
+      "The system connects a password-protected Hugging Face Flask website, a SQLite request queue, Colab/GPU maintenance scripts, PubMed and PMC retrieval, biomedical rules, a BioMistral-assisted classifier, reviewer notes, CSV export, and Google Drive sync.",
     mlMethod:
-      "The pipeline retrieves PubMed/PMC metadata and available text, applies biomedical filtering rules for perturbation and study-type signals, then uses BioMistral-7B as one classifier for structured functional-evidence labels. Rule/LLM disagreement and confidence bands are surfaced for human review instead of hidden.",
+      "The pipeline retrieves PubMed/PMC metadata and available text, applies rules for perturbation and study-type signals, then uses BioMistral-7B for structured functional-evidence labels. Rule/LLM disagreement and confidence bands stay visible for review.",
     workflow: [
       "Lab member searches or submits a gene request through the Hugging Face website.",
       "The request is stored in a SQLite queue with review and processing status.",
@@ -100,20 +100,18 @@ const projects = [
       "The database is uploaded or synced through Google Drive for the website to read.",
     ],
     challenges: [
-      "Long-running PubMed/PMC retrieval and BioMistral inference make processing slow.",
+      "PubMed/PMC retrieval and BioMistral inference can be slow.",
       "Colab works for maintenance but is not a stable production worker.",
-      "Queue state, database backup, and Drive sync need clear operating discipline.",
+      "Queue state, database backup, and Drive sync need careful handling.",
       "The confidence score is evidence-support for triage, not a calibrated probability.",
-      "The system needs to be understandable for lab members who are not maintaining the code.",
+      "The workflow needs to be understandable for lab members who are not maintaining the code.",
     ],
     contribution: [
-      "Clarified and documented the maintenance workflow around queue processing, monthly refreshes, and Drive handoff.",
-      "Helped shape the Hugging Face interface and review flow around search, requests, queue status, evidence tables, notes, and CSV export.",
-      "Worked through the LLM classification workflow, rule/LLM diagnostics, and database-backed review state.",
-      "Kept the project positioned as maintainable evidence triage rather than overclaiming full automation or clinical decision support.",
+      "Cleaned up and documented the maintenance workflow around queue processing, monthly refreshes, and Drive handoff.",
+      "Worked on the Hugging Face interface for search, requests, queue status, evidence tables, notes, and CSV export.",
+      "Organized the LLM classification workflow, rule/LLM diagnostics, and database-backed review state.",
+      "Kept the project framed as evidence triage, not full automation or clinical decision support.",
     ],
-    recruiterValue:
-      "This project shows applied AI system thinking: an LLM is only one part of a data pipeline that has users, state, maintenance scripts, database synchronization, review UX, and realistic limitations.",
     tradeoffs: [
       "The live Space is password protected, so the portfolio uses repo screenshots rather than a public app link.",
       "The system is not a generic vector-database RAG product and has not yet been evaluated against a formal gold-label benchmark.",
@@ -138,7 +136,7 @@ const projects = [
   },
   {
     slug: "pancreas-he-pathology",
-    title: "Pancreas H&E Pathology AI",
+    title: "Pancreas H&E Pathology Model",
     type: "Biomedical ML",
     deck:
       "A computer vision workflow for H&E tiles, with validation, threshold tuning, and model-card notes.",
@@ -152,13 +150,13 @@ const projects = [
       ["+39%", "macro-F1 lift"],
     ],
     problem:
-      "Histopathology data needs careful validation: tiles are slide-correlated, classes are imbalanced, and raw scans cannot be published casually.",
+      "Histopathology data needs careful validation because tiles are slide-correlated, classes are imbalanced, and raw scans are not always publishable.",
     built:
-      "I built a public workflow around QuPath annotation export, coordinate-aware tile parsing, WideResNet training, leave-one-slide-out validation, threshold tuning, model-card notes, and figure generation.",
+      "A public workflow around QuPath annotation export, coordinate-aware tile parsing, WideResNet training, leave-one-slide-out validation, threshold tuning, model-card notes, and figure generation.",
     decisions: [
-      "Make validation design explicit.",
-      "Show artifacts without exposing private data.",
-      "Frame threshold tuning as research evidence, not clinical deployment.",
+      "Validation design is documented explicitly.",
+      "Public artifacts avoid exposing private slide data.",
+      "Threshold tuning is presented as research evidence, not clinical deployment.",
     ],
     tradeoffs: [
       "The model is research-grade and not clinically deployable.",
@@ -188,15 +186,15 @@ const projects = [
       ["HTML", "review artifact"],
     ],
     problem:
-      "Segmentation output is hard to trust if reviewers only see aggregate counts.",
+      "Segmentation output is hard to review from aggregate counts alone.",
     built:
-      "I assembled OpenSlide ingestion, StarDist inference, stain-gated filtering, overlap cleanup, and a shareable HTML viewer.",
+      "A workflow for OpenSlide ingestion, StarDist inference, stain-gated filtering, overlap cleanup, and a shareable HTML viewer.",
     decisions: [
       "Treat visual QA as part of the pipeline.",
       "Keep the viewer self-contained so it can be opened without a local Python setup.",
     ],
     tradeoffs: [
-      "The viewer is a curated public artifact, not the complete private slide collection.",
+      "The viewer uses a public subset rather than the complete private slide collection.",
       "Segmentation still depends on stain quality, thresholds, and core detection.",
     ],
     learned:
@@ -223,9 +221,9 @@ const projects = [
       ["0", "causal claims"],
     ],
     problem:
-      "Startup data invites misleading rankings because many companies are still operating simply because they have not had enough time to exit or fail.",
+      "Startup outcome data can invite misleading rankings when young companies are compared with mature cohorts.",
     built:
-      "I built a report around founding cohort, funding depth, market fingerprints, and careful interpretation under survivorship bias.",
+      "An interactive report around founding cohort, funding depth, market fingerprints, and interpretation under survivorship bias.",
     decisions: [
       "Use mature cohorts for more interpretable comparisons.",
       "Keep the language descriptive rather than causal.",
@@ -303,7 +301,7 @@ const aboutNotes = [
   {
     title: "Research",
     body:
-      "Machine learning researcher at Columbia University Irving Medical Center, with work across biomedical imaging, single-cell data, public-health modeling, biomedical NLP, and lab-facing AI tools.",
+      "Machine learning researcher at Columbia University Irving Medical Center, working across biomedical imaging, single-cell data, public-health modeling, biomedical NLP, and lab-facing tools.",
   },
   {
     title: "Industry",
@@ -313,7 +311,7 @@ const aboutNotes = [
   {
     title: "Current work",
     body:
-      "Building applied ML and AI systems: RAG and agent workflows, PubMed/LLM evidence pipelines, pathology-image workflows, forecasting experiments, and visual data reports.",
+      "Current work includes RAG workflows, PubMed evidence pipelines, pathology-image models, forecasting experiments, and visual data reports.",
   },
 ];
 
@@ -374,11 +372,11 @@ function App() {
   const chapter = useNarrativeMotion();
 
   useEffect(() => {
-    document.title = "Ruochen Feng - Data Science and Machine Learning";
+    document.title = "Ruochen Feng - Data Science, ML, and Applied AI";
     const description = document.querySelector('meta[name="description"]');
     description?.setAttribute(
       "content",
-      "Portfolio of Ruochen Feng: data science, machine learning, applied AI, LLM systems, research tooling, and data products.",
+      "Ruochen Feng's work in data science, machine learning, applied AI, biomedical research tooling, and data products.",
     );
   }, []);
 
@@ -515,13 +513,13 @@ function Landing() {
     <section className="stage landing-stage" id="identity" aria-label="Identity">
       <div className="hero-name-wrap">
         <LogoMark />
-        <p className="stage-kicker">Data Science / ML / Applied AI</p>
+        <p className="stage-kicker">Data Science / Machine Learning / Applied AI</p>
         <h1 className="hero-name">
           <span>Ruochen</span>
           <span>Feng</span>
         </h1>
         <p className="identity-line">
-          I build ML pipelines, LLM workflows, research tools, and data products that people can inspect and use.
+          I work on data pipelines, ML systems, biomedical research tools, and LLM-assisted applications.
         </p>
       </div>
       <div className="scroll-cue" aria-hidden="true">
@@ -537,10 +535,10 @@ function About() {
     <section className="stage about-stage" id="about" aria-label="About Ruochen Feng">
       <div className="chapter-label">01 / About</div>
       <div className="about-intro">
-        <h2>Applied ML systems and research tools.</h2>
+        <h2>ML systems, data tools, and applied research.</h2>
         <p>
-          I focus on data pipelines, model workflows, evaluation, and AI demos
-          that connect technical work to real users.
+          I work on projects where models, data, and interfaces have to work
+          together.
         </p>
       </div>
       <div className="about-body">
@@ -571,8 +569,8 @@ function SelectedWork({ onOpenProject, focusedSlug }) {
       <div className="work-heading">
         <h2>Selected work</h2>
         <p>
-          Curated DS, ML, AI, and research-engineering projects with real
-          systems, data workflows, evaluation, or user-facing evidence.
+          A small set of projects across applied AI, biomedical ML, research
+          tooling, and data analysis.
         </p>
       </div>
       <div className="work-controls" aria-label="Project carousel controls">
@@ -652,7 +650,7 @@ function ProjectFocus({ project, onClose }) {
       <article className="focus-panel" style={{ viewTransitionName: `project-${project.slug}` }}>
         <header className="focus-header">
           <button className="close-button" type="button" onClick={onClose}>
-            Back to flow
+            Close
           </button>
           <p>{project.type}</p>
         </header>
@@ -722,18 +720,15 @@ function ProjectFocus({ project, onClose }) {
 
         <div className="focus-grid">
           {project.overview && <FocusBlock title="Overview" body={project.overview} wide />}
-          <FocusBlock title="Problem" body={project.problem} />
-          <FocusBlock title="What I built" body={project.built} />
-          {project.mlMethod && <FocusBlock title="AI / ML method" body={project.mlMethod} wide />}
-          {project.workflow && <FocusList title="System workflow" items={project.workflow} ordered wide />}
-          {project.challenges && <FocusList title="Technical challenges" items={project.challenges} wide />}
-          {project.contribution && <FocusList title="My contribution" items={project.contribution} wide />}
-          {project.recruiterValue && <FocusBlock title="Value for recruiters" body={project.recruiterValue} wide />}
-          {project.decisions && <FocusList title="Key decisions" items={project.decisions} />}
-          {project.tradeoffs && <FocusList title="Tradeoffs" items={project.tradeoffs} />}
-          <FocusBlock title="What I learned" body={project.learned} wide />
-          {project.demo && <FocusBlock title="Demo" body={project.demo} wide />}
-          {project.future && <FocusList title="Limitations / future work" items={project.future} wide />}
+          <FocusBlock title="Context" body={project.problem} />
+          <FocusBlock title="System / Method" body={project.built} />
+          {project.mlMethod && <FocusBlock title="Method notes" body={project.mlMethod} wide />}
+          {project.workflow && <FocusList title="Workflow" items={project.workflow} ordered wide />}
+          {project.challenges && <FocusList title="Challenges" items={project.challenges} wide />}
+          {project.contribution && <FocusList title="My role" items={project.contribution} wide />}
+          {project.decisions && <FocusList title="Notes" items={project.decisions} />}
+          {project.tradeoffs && <FocusList title="Current status" items={project.tradeoffs} />}
+          {project.future && <FocusList title="Next steps" items={project.future} wide />}
         </div>
       </article>
     </div>
@@ -772,7 +767,7 @@ function Research() {
         <div className="research-intro">
           <h2>Research and publications</h2>
           <p>
-            Publications and research activity, separated from software projects.
+            Papers, presentations, and research context.
           </p>
         </div>
         <div className="publication-list">
@@ -851,7 +846,7 @@ function Ending() {
         <p className="chapter-label">05 / Contact</p>
         <h2>Contact</h2>
         <p>
-          Open to data science, applied ML, research tooling, and product-oriented AI work.
+          For research, data science, machine learning, or applied AI work.
         </p>
         <div className="ending-links">
           <a href={links.email}>Email</a>
