@@ -775,7 +775,8 @@ p {
   line-height: 1.68;
 }
 
-.focus-block ul {
+.focus-block ul,
+.focus-block ol {
   margin: 0.8rem 0 0;
   padding-left: 1.1rem;
 }

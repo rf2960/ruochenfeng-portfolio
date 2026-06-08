@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">PubMed LLM evidence extraction workflow</title>
+  <desc id="desc">A lab request moves from a Hugging Face website to SQLite, a GPU worker, PubMed retrieval, BioMistral classification, and back to the website.</desc>
+  <rect width="1280" height="720" fill="#f7f4ee"/>
+  <rect x="54" y="52" width="1172" height="616" rx="18" fill="#fffdf8" stroke="#d8d0c4"/>
+  <text x="92" y="112" fill="#171614" font-family="Manrope, Arial, sans-serif" font-size="34" font-weight="800">Lab-facing PubMed evidence pipeline</text>
+  <text x="92" y="148" fill="#6f6a61" font-family="Manrope, Arial, sans-serif" font-size="18">Gene requests, literature retrieval, rule signals, LLM classification, SQLite review state.</text>
+
+  <g font-family="Manrope, Arial, sans-serif">
+    <g transform="translate(92 210)">
+      <rect width="170" height="116" rx="14" fill="#edf2f7" stroke="#455d70"/>
+      <text x="22" y="36" fill="#171614" font-size="19" font-weight="800">Hugging Face UI</text>
+      <text x="22" y="66" fill="#4f5d6b" font-size="15">Lab member searches</text>
+      <text x="22" y="88" fill="#4f5d6b" font-size="15">or requests genes</text>
+    </g>
+
+    <g transform="translate(320 210)">
+      <rect width="170" height="116" rx="14" fill="#f4f0e8" stroke="#9c7447"/>
+      <text x="22" y="36" fill="#171614" font-size="19" font-weight="800">SQLite queue</text>
+      <text x="22" y="66" fill="#6f6a61" font-size="15">pending, processing,</text>
+      <text x="22" y="88" fill="#6f6a61" font-size="15">done, or error</text>
+    </g>
+
+    <g transform="translate(548 210)">
+      <rect width="170" height="116" rx="14" fill="#eef3ea" stroke="#6d7b61"/>
+      <text x="22" y="36" fill="#171614" font-size="19" font-weight="800">GPU worker</text>
+      <text x="22" y="66" fill="#55624f" font-size="15">Colab runner calls</text>
+      <text x="22" y="88" fill="#55624f" font-size="15">bounded scripts</text>
+    </g>
+
+    <g transform="translate(776 210)">
+      <rect width="170" height="116" rx="14" fill="#edf2f7" stroke="#455d70"/>
+      <text x="22" y="36" fill="#171614" font-size="19" font-weight="800">PubMed / PMC</text>
+      <text x="22" y="66" fill="#4f5d6b" font-size="15">metadata, abstracts,</text>
+      <text x="22" y="88" fill="#4f5d6b" font-size="15">available full text</text>
+    </g>
+
+    <g transform="translate(1004 210)">
+      <rect width="170" height="116" rx="14" fill="#f5efe6" stroke="#9c7447"/>
+      <text x="22" y="36" fill="#171614" font-size="19" font-weight="800">Rules + LLM</text>
+      <text x="22" y="66" fill="#745a3d" font-size="15">BioMistral-assisted</text>
+      <text x="22" y="88" fill="#745a3d" font-size="15">evidence labels</text>
+    </g>
+  </g>
+
+  <g fill="none" stroke="#171614" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.48">
+    <path d="M270 268h40"/>
+    <path d="M300 260l10 8-10 8"/>
+    <path d="M498 268h40"/>
+    <path d="M528 260l10 8-10 8"/>
+    <path d="M726 268h40"/>
+    <path d="M756 260l10 8-10 8"/>
+    <path d="M954 268h40"/>
+    <path d="M984 260l10 8-10 8"/>
+  </g>
+
+  <g font-family="Manrope, Arial, sans-serif">
+    <rect x="92" y="424" width="348" height="134" rx="14" fill="#fff8ed" stroke="#d8d0c4"/>
+    <text x="120" y="462" fill="#171614" font-size="20" font-weight="800">Review-facing output</text>
+    <text x="120" y="494" fill="#6f6a61" font-size="16">Evidence-ranked paper table, extracted snippets,</text>
+    <text x="120" y="520" fill="#6f6a61" font-size="16">confidence bands, disagreement diagnostics, notes.</text>
+
+    <rect x="466" y="424" width="348" height="134" rx="14" fill="#f1f5ef" stroke="#d8d0c4"/>
+    <text x="494" y="462" fill="#171614" font-size="20" font-weight="800">Maintenance reality</text>
+    <text x="494" y="494" fill="#6f6a61" font-size="16">Slow inference, queue backlogs, Drive sync,</text>
+    <text x="494" y="520" fill="#6f6a61" font-size="16">bounded batches, Colab limitations.</text>
+
+    <rect x="840" y="424" width="334" height="134" rx="14" fill="#edf2f7" stroke="#d8d0c4"/>
+    <text x="868" y="462" fill="#171614" font-size="20" font-weight="800">Recruiting signal</text>
+    <text x="868" y="494" fill="#6f6a61" font-size="16">Applied AI system work beyond notebooks:</text>
+    <text x="868" y="520" fill="#6f6a61" font-size="16">pipeline, database, UI, docs, evaluation next.</text>
+  </g>
+</svg>

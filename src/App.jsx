@@ -68,38 +68,72 @@ const projects = [
     ],
   },
   {
-    slug: "stardist-nuclear-segmentation",
-    title: "StarDist Nuclear Segmentation",
-    type: "Research tooling",
+    slug: "pubmed-llm-evidence",
+    title: "PubMed LLM Evidence Pipeline",
+    type: "Biomedical NLP system",
     deck:
-      "A tissue microarray segmentation workflow with a browser viewer for reviewing detections.",
-    image: asset("case-assets/pathology/stardist-7-cores-overview-cover.png"),
-    repo: "https://github.com/rf2960/stardist-nuclear-segmentation",
-    artifact: asset("stardist-tma-viewer.html"),
-    artifactLabel: "Viewer",
-    tags: ["StarDist", "OpenSlide", "Pathology", "HTML Viewer", "QA"],
+      "Lab-facing pipeline for gene requests, PubMed evidence retrieval, and LLM-assisted functional evidence classification.",
+    image: asset("case-assets/pubmed/pipeline-flow.svg"),
+    repo: "https://github.com/rf2960/pubmed-llm",
+    artifact: null,
+    tags: ["Biomedical NLP", "LLM Classification", "PubMed", "BioMistral", "SQLite"],
     stats: [
-      ["82K+", "nuclear masks"],
-      ["7", "TMA cores"],
-      ["HTML", "review artifact"],
+      ["18,354", "papers in DB snapshot"],
+      ["132", "genes analyzed"],
+      ["2,420", "functional-study rows"],
     ],
+    overview:
+      "A practical research tool for lab members who need to search existing gene-level evidence or request new genes for functional cancer-gene review.",
     problem:
-      "Segmentation output is hard to trust if reviewers only see aggregate counts.",
+      "Lab members need a maintainable way to request gene updates and review biomedical evidence from published literature without manually stitching together notebooks, screenshots, and database edits.",
     built:
-      "I assembled OpenSlide ingestion, StarDist inference, stain-gated filtering, overlap cleanup, and a shareable HTML viewer.",
-    decisions: [
-      "Treat visual QA as part of the pipeline.",
-      "Keep the viewer self-contained so it can be opened without a local Python setup.",
+      "The system connects a password-protected Hugging Face Flask website, a SQLite request queue, Colab/GPU maintenance scripts, PubMed and PMC retrieval, biomedical rules, a BioMistral-assisted classifier, reviewer notes, CSV export, and Google Drive database sync.",
+    mlMethod:
+      "The pipeline retrieves PubMed/PMC metadata and available text, applies biomedical filtering rules for perturbation and study-type signals, then uses BioMistral-7B as one classifier for structured functional-evidence labels. Rule/LLM disagreement and confidence bands are surfaced for human review instead of hidden.",
+    workflow: [
+      "Lab member searches or submits a gene request through the Hugging Face website.",
+      "The request is stored in a SQLite queue with review and processing status.",
+      "A Colab or GPU maintenance runner calls bounded scripts for pending or failed rows.",
+      "The worker retrieves PubMed IDs, metadata, abstracts, and available PMC text.",
+      "Rules and BioMistral classify candidate functional evidence and extract supporting snippets.",
+      "Results, confidence bands, diagnostics, and review fields are written back to SQLite.",
+      "The database is uploaded or synced through Google Drive for the website to read.",
     ],
+    challenges: [
+      "Long-running PubMed/PMC retrieval and BioMistral inference make processing slow.",
+      "Colab works for maintenance but is not a stable production worker.",
+      "Queue state, database backup, and Drive sync need clear operating discipline.",
+      "The confidence score is evidence-support for triage, not a calibrated probability.",
+      "The system needs to be understandable for lab members who are not maintaining the code.",
+    ],
+    contribution: [
+      "Clarified and documented the maintenance workflow around queue processing, monthly refreshes, and Drive handoff.",
+      "Helped shape the Hugging Face interface and review flow around search, requests, queue status, evidence tables, notes, and CSV export.",
+      "Worked through the LLM classification workflow, rule/LLM diagnostics, and database-backed review state.",
+      "Kept the project positioned as maintainable evidence triage rather than overclaiming full automation or clinical decision support.",
+    ],
+    recruiterValue:
+      "This project shows applied AI system thinking: an LLM is only one part of a data pipeline that has users, state, maintenance scripts, database synchronization, review UX, and realistic limitations.",
     tradeoffs: [
-      "The viewer is a curated public artifact, not the complete private slide collection.",
-      "Segmentation still depends on stain quality, thresholds, and core detection.",
+      "The live Space is password protected, so the portfolio uses repo screenshots rather than a public app link.",
+      "The system is not a generic vector-database RAG product and has not yet been evaluated against a formal gold-label benchmark.",
+      "GPU-backed processing is handled outside the CPU-only website.",
     ],
     learned:
-      "For biomedical tools, review interfaces help people judge whether outputs are plausible.",
+      "For research-facing LLM tools, the important engineering work is often queue state, evidence visibility, and human review routing.",
+    demo:
+      "The screenshots show the Hugging Face website, evidence-ranked results, and planned review-routing views from the public repository.",
+    future: [
+      "Create a manually reviewed gold-label set.",
+      "Report precision, recall, F1, and disagreement cases.",
+      "Add a verifier pass for weak evidence and rule/LLM disagreement.",
+      "Move routine refreshes from Colab to a scheduled GPU worker when stable compute is available.",
+    ],
     gallery: [
-      asset("case-assets/pathology/stardist-core1-overview-detections.png"),
-      asset("case-assets/pathology/stardist-selected-patch-core1-r3-c2.png"),
+      asset("case-assets/pubmed/demo-results.png"),
+      asset("case-assets/pubmed/demo-home.png"),
+      asset("case-assets/pubmed/workflow-roadmap.png"),
+      asset("case-assets/pubmed/review-queue.png"),
     ],
   },
   {
@@ -138,39 +172,38 @@ const projects = [
     ],
   },
   {
-    slug: "malaria-vaccination-modelling",
-    title: "Malaria Vaccination Roll-out Strategies",
-    type: "Research",
-    status: "Working paper",
+    slug: "stardist-nuclear-segmentation",
+    title: "StarDist Nuclear Segmentation",
+    type: "Research tooling",
     deck:
-      "A working paper on malaria vaccination roll-out strategies in Cameroon.",
-    image: asset("case-assets/research/malaria-modelling.svg"),
-    repo: null,
-    artifact: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5250090",
-    artifactLabel: "Paper",
-    tags: ["Mathematical Modeling", "Public Health", "SSRN", "Cameroon"],
+      "A tissue microarray segmentation workflow with a browser viewer for reviewing detections.",
+    image: asset("case-assets/pathology/stardist-7-cores-overview-cover.png"),
+    repo: "https://github.com/rf2960/stardist-nuclear-segmentation",
+    artifact: asset("stardist-tma-viewer.html"),
+    artifactLabel: "Viewer",
+    tags: ["StarDist", "OpenSlide", "Pathology", "HTML Viewer", "QA"],
     stats: [
-      ["SSRN", "working paper"],
-      ["25", "pages"],
-      ["2025", "posted"],
+      ["82K+", "nuclear masks"],
+      ["7", "TMA cores"],
+      ["HTML", "review artifact"],
     ],
     problem:
-      "Vaccination roll-out decisions depend on timing, demographic structure, and transmission dynamics.",
+      "Segmentation output is hard to trust if reviewers only see aggregate counts.",
     built:
-      "I contributed to a modeling study that evaluates malaria vaccination strategies for Cameroon, connecting mathematical assumptions to public-health interpretation.",
+      "I assembled OpenSlide ingestion, StarDist inference, stain-gated filtering, overlap cleanup, and a shareable HTML viewer.",
     decisions: [
-      "Frame the work as a research paper rather than a software product.",
-      "Show topic, authorship, and research context without overstating policy impact.",
+      "Treat visual QA as part of the pipeline.",
+      "Keep the viewer self-contained so it can be opened without a local Python setup.",
     ],
     tradeoffs: [
-      "The public artifact is a working paper, not a deployed health intervention.",
-      "Modeling evidence depends on assumptions, calibration, and sensitivity analysis.",
+      "The viewer is a curated public artifact, not the complete private slide collection.",
+      "Segmentation still depends on stain quality, thresholds, and core detection.",
     ],
     learned:
-      "Good research writing makes assumptions and uncertainty easy to find.",
+      "For biomedical tools, review interfaces help people judge whether outputs are plausible.",
     gallery: [
-      asset("research-impact-day-poster.jpg"),
-      asset("research-impact-day-group.jpg"),
+      asset("case-assets/pathology/stardist-core1-overview-detections.png"),
+      asset("case-assets/pathology/stardist-selected-patch-core1-r3-c2.png"),
     ],
   },
   {
@@ -270,7 +303,7 @@ const aboutNotes = [
   {
     title: "Research",
     body:
-      "Machine learning researcher at Columbia University Irving Medical Center, with work across biomedical imaging, single-cell data, public-health modeling, and NLP.",
+      "Machine learning researcher at Columbia University Irving Medical Center, with work across biomedical imaging, single-cell data, public-health modeling, biomedical NLP, and lab-facing AI tools.",
   },
   {
     title: "Industry",
@@ -280,7 +313,7 @@ const aboutNotes = [
   {
     title: "Current work",
     body:
-      "Building applied ML and data tools: pathology-image workflows, RAG systems for financial news, forecasting experiments, and visual reports.",
+      "Building applied ML and AI systems: RAG and agent workflows, PubMed/LLM evidence pipelines, pathology-image workflows, forecasting experiments, and visual data reports.",
   },
 ];
 
@@ -345,7 +378,7 @@ function App() {
     const description = document.querySelector('meta[name="description"]');
     description?.setAttribute(
       "content",
-      "Portfolio of Ruochen Feng: applied ML projects, research tooling, publications, and data products.",
+      "Portfolio of Ruochen Feng: data science, machine learning, applied AI, LLM systems, research tooling, and data products.",
     );
   }, []);
 
@@ -482,13 +515,13 @@ function Landing() {
     <section className="stage landing-stage" id="identity" aria-label="Identity">
       <div className="hero-name-wrap">
         <LogoMark />
-        <p className="stage-kicker">Data Science / Machine Learning</p>
+        <p className="stage-kicker">Data Science / ML / Applied AI</p>
         <h1 className="hero-name">
           <span>Ruochen</span>
           <span>Feng</span>
         </h1>
         <p className="identity-line">
-          Applied ML, research tooling, and data-driven products.
+          I build ML pipelines, LLM workflows, research tools, and data products that people can inspect and use.
         </p>
       </div>
       <div className="scroll-cue" aria-hidden="true">
@@ -504,10 +537,10 @@ function About() {
     <section className="stage about-stage" id="about" aria-label="About Ruochen Feng">
       <div className="chapter-label">01 / About</div>
       <div className="about-intro">
-        <h2>Data science, ML, and applied research.</h2>
+        <h2>Applied ML systems and research tools.</h2>
         <p>
-          I work on models and data products where the result needs to be
-          inspected, explained, or used by someone else.
+          I focus on data pipelines, model workflows, evaluation, and AI demos
+          that connect technical work to real users.
         </p>
       </div>
       <div className="about-body">
@@ -538,8 +571,8 @@ function SelectedWork({ onOpenProject, focusedSlug }) {
       <div className="work-heading">
         <h2>Selected work</h2>
         <p>
-          Five projects that best show technical depth, research context, and visual
-          evidence.
+          Curated DS, ML, AI, and research-engineering projects with real
+          systems, data workflows, evaluation, or user-facing evidence.
         </p>
       </div>
       <div className="work-controls" aria-label="Project carousel controls">
@@ -688,10 +721,16 @@ function ProjectFocus({ project, onClose }) {
         </div>
 
         <div className="focus-grid">
+          {project.overview && <FocusBlock title="Overview" body={project.overview} wide />}
           <FocusBlock title="Problem" body={project.problem} />
           <FocusBlock title="What I built" body={project.built} />
-          <FocusList title="Key decisions" items={project.decisions} />
-          <FocusList title="Tradeoffs" items={project.tradeoffs} />
+          {project.mlMethod && <FocusBlock title="AI / ML method" body={project.mlMethod} wide />}
+          {project.workflow && <FocusList title="System workflow" items={project.workflow} ordered wide />}
+          {project.challenges && <FocusList title="Technical challenges" items={project.challenges} wide />}
+          {project.contribution && <FocusList title="My contribution" items={project.contribution} wide />}
+          {project.recruiterValue && <FocusBlock title="Value for recruiters" body={project.recruiterValue} wide />}
+          {project.decisions && <FocusList title="Key decisions" items={project.decisions} />}
+          {project.tradeoffs && <FocusList title="Tradeoffs" items={project.tradeoffs} />}
           <FocusBlock title="What I learned" body={project.learned} wide />
           {project.demo && <FocusBlock title="Demo" body={project.demo} wide />}
           {project.future && <FocusList title="Limitations / future work" items={project.future} wide />}
@@ -710,15 +749,17 @@ function FocusBlock({ title, body, wide = false }) {
   );
 }
 
-function FocusList({ title, items, wide = false }) {
+function FocusList({ title, items, wide = false, ordered = false }) {
+  const ListTag = ordered ? "ol" : "ul";
+
   return (
     <section className={wide ? "focus-block wide" : "focus-block"}>
       <h3>{title}</h3>
-      <ul>
+      <ListTag>
         {items.map((item) => (
           <li key={item}>{item}</li>
         ))}
-      </ul>
+      </ListTag>
     </section>
   );
 }
