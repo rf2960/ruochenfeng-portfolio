@@ -1,10 +1,10 @@
-# Ruochen Feng Portfolio
+# Ruochen Feng Personal Website
 
-A handcrafted personal portfolio for Ruochen Feng, built with React and Vite.
+A personal website for Ruochen Feng, built with React and Vite.
 
-The site is designed as a continuous narrative experience rather than a resume
-dump or disconnected set of pages. Its flow moves from identity to about,
-selected work, research, ongoing work, and contact.
+The site presents selected work in applied ML, data science, research tooling,
+and AI systems, with short case notes, project links, research activity, and
+contact information.
 
 ## Structure
 
@@ -23,7 +23,7 @@ GitHub Pages fallback support is handled by copying `dist/index.html` to
 - Scroll-based identity transition from full-screen name to compact navigation
 - Controlled project carousel with consistent 16:9 media containers
 - Immersive focus-mode case notes with consistent project media
-- Academic publication section for working papers and conference chapters
+- Publication and research activity sections
 - Research activity photography and an ongoing-work highlight
 - Reversible project transitions using the browser View Transitions API when available
 - Minimal RF identity mark used for favicon and navigation
