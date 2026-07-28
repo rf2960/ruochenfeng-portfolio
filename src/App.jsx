@@ -11,16 +11,15 @@ const links = {
 
 const navItems = [
   { id: "experience", label: "Experience" },
-  { id: "work", label: "Work" },
+  { id: "work", label: "Projects" },
   { id: "research", label: "Research" },
-  { id: "about", label: "About" },
+  { id: "education", label: "Education" },
 ];
 
-const proofPoints = [
-  ["139 metros", "forecast coverage"],
-  ["31% relative", "baseline WAPE reduction"],
-  ["43,213", "pathology tiles"],
-  ["18,354", "biomedical papers"],
+const profileFacts = [
+  ["Current", "Google Maps · Data Scientist Intern"],
+  ["Education", "Columbia M.S. Data Science · Dec 2026"],
+  ["Location", "New York metro"],
 ];
 
 const experiences = [
@@ -31,11 +30,16 @@ const experiences = [
     location: "Seattle, WA",
     current: true,
     summary:
-      "Building weather-aware forecasting infrastructure and diagnostic tools for Navigation Trips.",
+      "Weather-aware forecasting and monitoring for Google Maps Navigation Trips.",
     bullets: [
-      "Combined 6+ years of weather history with trip, session, and forecast data across 139 metros and 310K+ metro-day records.",
-      "Productionized versioned backcasting, 200+ weather and calendar features, data-quality audits, and model-monitoring artifacts.",
-      "Reduced baseline forecast WAPE from 8.10% to 5.57% (31% relative) and built a Gemini analytics copilot for evidence-grounded anomaly diagnosis.",
+      "Built a reusable data layer combining 6+ years of weather history with trip, session, and forecast data for 139 metros and 310K+ metro-day records.",
+      "Built versioned metro-level backcasting pipelines, 200+ weather and calendar features, data-quality checks, and monitoring artifacts.",
+      "Improved baseline forecast WAPE from 8.10% to 5.57% (31% relative) and developed a Gemini-based diagnostic tool that retrieves model artifacts and explains anomalies with evidence.",
+    ],
+    impact: [
+      ["139", "metros"],
+      ["310K+", "metro-day records"],
+      ["8.10% → 5.57%", "baseline WAPE"],
     ],
     tags: ["Forecasting", "Backcasting", "Model monitoring", "Gemini", "GCP"],
   },
@@ -45,7 +49,7 @@ const experiences = [
     period: "Sep 2025 - Present",
     location: "New York, NY",
     summary:
-      "Developing research-grade ML and data tools for pathology imaging and biomedical evidence review.",
+      "Trained and evaluated H&E classifiers on 43,213 tiles; built StarDist workflows and a PubMed evidence tool used in the lab.",
   },
   {
     company: "VeriSilicon",
@@ -53,7 +57,7 @@ const experiences = [
     period: "Jul 2023 - Sep 2023",
     location: "Shanghai, China",
     summary:
-      "Built cloud reporting and experiment-analysis pipelines over 100K+ customer and usage records.",
+      "Automated AWS, Spark, and Kafka reporting workflows and cut recurring report generation time by about 50%.",
   },
   {
     company: "OCBC Bank",
@@ -61,7 +65,7 @@ const experiences = [
     period: "Apr 2023 - Jun 2023",
     location: "Shanghai, China",
     summary:
-      "Unified roughly 10M transaction and position records for exposure analysis, risk dashboards, and volatility modeling.",
+      "Built unified risk tables from roughly 10M records, Tableau exposure dashboards, and Python volatility models.",
   },
 ];
 
@@ -71,7 +75,7 @@ const projects = [
     label: "Biomedical NLP system",
     title: "PubMed LLM Evidence Pipeline",
     deck:
-      "A lab-facing workflow that turns gene requests into reviewable PubMed evidence, with queue state and human judgment kept visible.",
+      "A lab tool for submitting gene requests, retrieving PubMed and PMC evidence, reviewing model labels, and exporting results.",
     image: asset("case-assets/pubmed/demo-results.png"),
     imageAlt: "PubMed evidence results interface with ranked biomedical papers",
     repo: "https://github.com/rf2960/pubmed-llm",
@@ -103,7 +107,7 @@ const projects = [
     label: "Biomedical computer vision",
     title: "Pancreas H&E Pathology Model",
     deck:
-      "A supervised tissue-classification pipeline built around leakage control, held-out-slide evaluation, and interpretable threshold tuning.",
+      "A tissue classifier trained on 43,213 H&E tiles, with leave-one-slide-out validation, class balancing, and threshold tuning.",
     image: asset("case-assets/pathology/threshold_tuning_summary.png"),
     imageAlt: "Threshold tuning results for the H and E pathology classifier",
     repo: "https://github.com/rf2960/pancreas-he-pathology",
@@ -135,7 +139,7 @@ const projects = [
     label: "Research tooling",
     title: "StarDist Nuclear Segmentation",
     deck:
-      "A high-resolution tissue-microarray workflow that pairs large-scale nuclear segmentation with a browser-based spatial QA viewer.",
+      "A segmentation and browser-based review workflow for checking 80K+ nuclear masks across seven tissue cores.",
     image: asset("case-assets/pathology/stardist-selected-patch-core1-r3-c2.png"),
     imageAlt: "Detected cell nuclei overlaid on a high-resolution H and E tissue patch",
     repo: "https://github.com/rf2960/stardist-nuclear-segmentation",
@@ -252,7 +256,7 @@ function App() {
       <SiteHeader activeSection={activeSection} />
       <main>
         <Hero />
-        <ProofStrip />
+        <ProfileStrip />
         <Experience />
         <SelectedWork openProject={openProject} />
         <Research />
@@ -297,7 +301,7 @@ function Hero() {
       <div className="hero-content">
         <p className="eyebrow">
           <span className="status-dot" aria-hidden="true" />
-          Data Scientist Intern at Google Maps
+          Google Maps · Data Scientist Intern
         </p>
         <h1 id="hero-title">
           Ruochen
@@ -305,47 +309,46 @@ function Hero() {
           Feng
         </h1>
         <p className="hero-lede">
-          I build reliable ML systems that connect messy data, rigorous evaluation,
-          and decisions people can act on.
+          Data scientist working on forecasting, model diagnostics, and applied
+          machine learning.
         </p>
         <p className="hero-context">
-          Columbia M.S. in Data Science. Working across forecasting, model
-          observability, biomedical ML, and evidence-grounded AI.
+          At Google Maps, I build weather-aware forecasting and monitoring tools
+          for Navigation Trips. I am completing an M.S. in Data Science at
+          Columbia University.
         </p>
         <div className="hero-actions" aria-label="Primary links">
           <a className="button primary" href="#work">
-            View selected work
+            Selected projects
           </a>
           <a className="button secondary" href={links.resume} target="_blank" rel="noreferrer">
-            Resume
+            Download resume
           </a>
           <a className="text-link" href={links.github} target="_blank" rel="noreferrer">
             GitHub <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
-      <div className="hero-identity" aria-label="Profile summary">
-        <img src={asset("ruochen-photo.jpg")} alt="Ruochen Feng" />
-        <div>
-          <strong>ML systems · Forecasting · Applied AI</strong>
-          <span>New York metro · Expected Dec 2026</span>
-        </div>
-      </div>
+      <img
+        className="hero-portrait"
+        src={asset("feng-portrait.webp")}
+        alt="Professional portrait of Ruochen Feng"
+      />
       <a className="hero-next" href="#experience">
-        Explore experience <span aria-hidden="true">↓</span>
+        Experience <span aria-hidden="true">↓</span>
       </a>
     </section>
   );
 }
 
-function ProofStrip() {
+function ProfileStrip() {
   return (
-    <section className="proof-strip" aria-label="Selected impact">
-      <div className="proof-inner">
-        {proofPoints.map(([value, label]) => (
-          <div className="proof-point" key={label}>
-            <strong>{value}</strong>
+    <section className="profile-strip" aria-label="Profile at a glance">
+      <div className="profile-strip-inner">
+        {profileFacts.map(([label, value]) => (
+          <div className="profile-fact" key={label}>
             <span>{label}</span>
+            <strong>{value}</strong>
           </div>
         ))}
       </div>
@@ -361,8 +364,8 @@ function Experience() {
         <SectionHeading
           index="01"
           kicker="Experience"
-          title="From data pipelines to production-scale ML."
-          description="My work has moved steadily closer to the full system: data quality, modeling, evaluation, monitoring, and the interface people use to understand results."
+          title="Industry and research experience."
+          description="Forecasting at Google Maps, biomedical machine learning at Columbia, and earlier work in data engineering and risk analytics."
         />
 
         <article className="google-feature">
@@ -380,6 +383,14 @@ function Experience() {
                 <li key={bullet}>{bullet}</li>
               ))}
             </ul>
+            <div className="google-impact" aria-label="Google Maps internship impact">
+              {google.impact.map(([value, label]) => (
+                <div key={label}>
+                  <strong>{value}</strong>
+                  <span>{label}</span>
+                </div>
+              ))}
+            </div>
             <div className="tag-row tag-row-dark">
               {google.tags.map((tag) => (
                 <span key={tag}>{tag}</span>
@@ -414,9 +425,9 @@ function SelectedWork({ openProject }) {
       <div className="section-frame">
         <SectionHeading
           index="02"
-          kicker="Selected work"
-          title="Systems with evidence, not just demos."
-          description="Three projects chosen for what they reveal about how I work: define the decision, build the pipeline, expose uncertainty, and document the boundary."
+          kicker="Projects"
+          title="Selected projects."
+          description="Public work with working artifacts, evaluation results, and documented limitations. Open a project for implementation details and tradeoffs."
         />
         <div className="project-list">
           {projects.map((project, index) => (
@@ -431,8 +442,8 @@ function SelectedWork({ openProject }) {
 
         <div className="supporting-work">
           <div className="supporting-heading">
-            <p className="section-kicker">Additional systems</p>
-            <h3>More ways I explore data products.</h3>
+            <p className="section-kicker">Additional projects</p>
+            <h3>Finance and data visualization.</h3>
           </div>
           <div className="supporting-grid">
             {supportingProjects.map((project) => (
@@ -516,8 +527,8 @@ function Research() {
         <SectionHeading
           index="03"
           kicker="Research"
-          title="Models are useful when the question stays visible."
-          description="My research spans public-health modeling, biomedical imaging, and research tools. The common thread is disciplined evaluation tied to a real scientific decision."
+          title="Research and publications."
+          description="Public-health modeling, biomedical imaging, and research software at Columbia and the University of Toronto."
         />
         <div className="research-layout">
           <div className="publication-list">
@@ -555,13 +566,13 @@ function Research() {
 
 function About() {
   return (
-    <section className="about-section section-band" id="about">
+    <section className="about-section section-band" id="education">
       <div className="section-frame">
         <SectionHeading
           index="04"
-          kicker="About"
-          title="A data scientist who likes the whole system."
-          description="I am most useful at the boundaries: between analysis and engineering, research and product, model output and the person who has to trust it."
+          kicker="Education"
+          title="Education and technical focus."
+          description="I am finishing my M.S. in Data Science at Columbia and looking for full-time data science and machine learning roles after graduation."
         />
 
         <div className="about-grid">
@@ -598,31 +609,31 @@ function About() {
             />
             <Capability
               title="Applied AI"
-              text="RAG, structured outputs, tool calling, human review, evidence-grounded workflows"
+              text="RAG, structured outputs, tool calling, evidence retrieval, reviewer workflows"
             />
           </div>
         </div>
 
-        <div className="trajectory">
-          <div className="trajectory-intro">
-            <p className="section-kicker">Evolution path</p>
-            <h3>What I am building toward.</h3>
+        <div className="engineering-approach">
+          <div className="approach-intro">
+            <p className="section-kicker">Engineering approach</p>
+            <h3>How I run an ML project.</h3>
           </div>
           <ol>
             <li>
               <span>01</span>
-              <strong>Reliable foundations</strong>
-              <p>Data contracts, quality checks, reproducible pipelines, and honest baselines.</p>
+              <strong>Baseline before complexity</strong>
+              <p>Start with data checks, backtests, and a benchmark that everyone can understand.</p>
             </li>
             <li>
               <span>02</span>
-              <strong>Decision-aware models</strong>
-              <p>Evaluation that reflects the user, failure mode, and cost of being wrong.</p>
+              <strong>Evaluate where models fail</strong>
+              <p>Check performance by geography, class, and time window instead of relying on one aggregate metric.</p>
             </li>
             <li>
               <span>03</span>
-              <strong>Inspectable AI systems</strong>
-              <p>Tools that expose evidence, uncertainty, and the path from signal to action.</p>
+              <strong>Ship the diagnostic tools</strong>
+              <p>Monitoring, evidence, and review interfaces are part of the system, not cleanup work.</p>
             </li>
           </ol>
         </div>
@@ -646,10 +657,10 @@ function Contact() {
       <div className="section-frame contact-inner">
         <div>
           <p className="section-kicker">Contact</p>
-          <h2>Let&apos;s build something that holds up.</h2>
+          <h2>Open to full-time data science and ML roles.</h2>
           <p>
-            I am interested in early-career data science, machine learning, and
-            applied AI roles where rigorous analysis meets real systems.
+            Graduating from Columbia in December 2026. Based in the New York
+            metro area.
           </p>
         </div>
         <div className="contact-links">
