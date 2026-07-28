@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
 
@@ -9,522 +9,545 @@ const links = {
   email: "mailto:rf2960@columbia.edu",
 };
 
-const chapters = [
-  { id: "identity", label: "Home" },
-  { id: "about", label: "About" },
+const navItems = [
+  { id: "experience", label: "Experience" },
   { id: "work", label: "Work" },
   { id: "research", label: "Research" },
-  { id: "ongoing", label: "Ongoing" },
-  { id: "contact", label: "Contact" },
+  { id: "about", label: "About" },
+];
+
+const proofPoints = [
+  ["139 metros", "forecast coverage"],
+  ["31% relative", "baseline WAPE reduction"],
+  ["43,213", "pathology tiles"],
+  ["18,354", "biomedical papers"],
+];
+
+const experiences = [
+  {
+    company: "Google Maps",
+    role: "Data Scientist Intern",
+    period: "Jun 2026 - Present",
+    location: "Seattle, WA",
+    current: true,
+    summary:
+      "Building weather-aware forecasting infrastructure and diagnostic tools for Navigation Trips.",
+    bullets: [
+      "Combined 6+ years of weather history with trip, session, and forecast data across 139 metros and 310K+ metro-day records.",
+      "Productionized versioned backcasting, 200+ weather and calendar features, data-quality audits, and model-monitoring artifacts.",
+      "Reduced baseline forecast WAPE from 8.10% to 5.57% (31% relative) and built a Gemini analytics copilot for evidence-grounded anomaly diagnosis.",
+    ],
+    tags: ["Forecasting", "Backcasting", "Model monitoring", "Gemini", "GCP"],
+  },
+  {
+    company: "Columbia University Irving Medical Center",
+    role: "Machine Learning Researcher, Reya Lab",
+    period: "Sep 2025 - Present",
+    location: "New York, NY",
+    summary:
+      "Developing research-grade ML and data tools for pathology imaging and biomedical evidence review.",
+  },
+  {
+    company: "VeriSilicon",
+    role: "Data Engineer Intern",
+    period: "Jul 2023 - Sep 2023",
+    location: "Shanghai, China",
+    summary:
+      "Built cloud reporting and experiment-analysis pipelines over 100K+ customer and usage records.",
+  },
+  {
+    company: "OCBC Bank",
+    role: "Risk Analyst Intern",
+    period: "Apr 2023 - Jun 2023",
+    location: "Shanghai, China",
+    summary:
+      "Unified roughly 10M transaction and position records for exposure analysis, risk dashboards, and volatility modeling.",
+  },
 ];
 
 const projects = [
   {
-    slug: "finance-news-analyzer",
-    title: "Finance News Analyzer",
-    type: "RAG workflow",
-    deck:
-      "Ticker-level news analysis with retrieval, source audit, and short-horizon signal evaluation.",
-    image: asset("case-assets/finance/finsight-rag-cover.svg"),
-    repo: "https://github.com/rf2960/finance-news-analyzer",
-    artifact: asset("finance-news-demo.html"),
-    artifactLabel: "Demo",
-    report: asset("case-assets/finance/finsight-final-report.pdf"),
-    tags: ["RAG", "Streamlit", "TF-IDF", "Evaluation", "Python"],
-    stats: [
-      ["3", "agent stages"],
-      ["TF-IDF", "retrieval"],
-      ["5d / 20d", "evaluation"],
-    ],
-    problem:
-      "Financial news is noisy and time-sensitive. I wanted the interface to keep sources, uncertainty, and intermediate reasoning visible.",
-    built:
-      "A local Streamlit dashboard ingests ticker-relevant news, retrieves evidence chunks, adds market context, and produces signal packets with citations, confidence, risks, counter-evidence, and an agent trace.",
-    decisions: [
-      "TF-IDF retrieval with a keyword fallback keeps the demo lightweight.",
-      "The workflow separates evidence collection, strategy notes, and final signal output.",
-      "Source cards and evaluation results sit next to the generated answer.",
-    ],
-    tradeoffs: [
-      "The UI runs locally; a public live demo would need separate Streamlit hosting.",
-      "The retrieval layer is TF-IDF, not a dense vector index.",
-      "The evaluation sample is a class-project check, not a trading claim.",
-    ],
-    learned:
-      "For RAG products, the interface matters because users need to inspect the evidence, not just read the answer.",
-    demo:
-      "The demo page shows captured Streamlit screens, the final report, and the system architecture.",
-    future: [
-      "Deploy the Streamlit app.",
-      "Test FAISS or Chroma retrieval.",
-      "Improve citation grounding and source verification.",
-      "Add ticker-level monitoring views.",
-    ],
-    gallery: [
-      asset("case-assets/finance/finsight-streamlit-evidence.png"),
-      asset("case-assets/finance/finsight-streamlit-evaluation.png"),
-      asset("case-assets/finance/finsight-streamlit-market-scan.png"),
-      asset("case-assets/finance/finsight-system-architecture-web.png"),
-    ],
-  },
-  {
     slug: "pubmed-llm-evidence",
+    label: "Biomedical NLP system",
     title: "PubMed LLM Evidence Pipeline",
-    type: "Biomedical NLP system",
     deck:
-      "Lab-facing pipeline for gene requests, PubMed evidence retrieval, and LLM-assisted functional evidence classification.",
-    image: asset("case-assets/pubmed/pipeline-flow.svg"),
+      "A lab-facing workflow that turns gene requests into reviewable PubMed evidence, with queue state and human judgment kept visible.",
+    image: asset("case-assets/pubmed/demo-results.png"),
+    imageAlt: "PubMed evidence results interface with ranked biomedical papers",
     repo: "https://github.com/rf2960/pubmed-llm",
-    artifact: null,
-    tags: ["Biomedical NLP", "LLM Classification", "PubMed", "BioMistral", "SQLite"],
-    stats: [
-      ["18,354", "papers in DB snapshot"],
-      ["132", "genes analyzed"],
-      ["2,420", "functional-study rows"],
+    metrics: [
+      ["18,354", "paper records"],
+      ["135", "genes"],
+      ["Human review", "in the loop"],
     ],
-    overview:
-      "A lab-facing biomedical NLP tool for gene requests, PubMed literature updates, and functional evidence review.",
+    tags: ["Python", "BioMistral-7B", "Flask", "SQLite", "PubMed / PMC"],
     problem:
-      "Lab members needed a maintainable way to request gene updates and review biomedical evidence without relying on scattered notebooks, screenshots, or manual database edits.",
+      "Lab members needed a maintainable way to request gene updates and review functional cancer evidence without relying on scattered notebooks or manual database edits.",
     built:
-      "The system connects a password-protected Hugging Face Flask website, a SQLite request queue, Colab/GPU maintenance scripts, PubMed and PMC retrieval, biomedical rules, a BioMistral-assisted classifier, reviewer notes, CSV export, and Google Drive sync.",
-    mlMethod:
-      "The pipeline retrieves PubMed/PMC metadata and available text, applies rules for perturbation and study-type signals, then uses BioMistral-7B for structured functional-evidence labels. Rule/LLM disagreement and confidence bands stay visible for review.",
-    workflow: [
-      "Lab member searches or submits a gene request through the Hugging Face website.",
-      "The request is stored in a SQLite queue with review and processing status.",
-      "A Colab or GPU maintenance runner calls bounded scripts for pending or failed rows.",
-      "The worker retrieves PubMed IDs, metadata, abstracts, and available PMC text.",
-      "Rules and BioMistral classify candidate functional evidence and extract supporting snippets.",
-      "Results, confidence bands, diagnostics, and review fields are written back to SQLite.",
-      "The database is uploaded or synced through Google Drive for the website to read.",
+      "I connected a password-protected Flask interface, SQLite request queue, PubMed and PMC retrieval, bounded GPU workers, biomedical rules, BioMistral classification, review notes, CSV export, and database sync.",
+    decisions: [
+      "Separated the CPU-only interface from GPU-backed processing.",
+      "Made rule and LLM disagreement visible instead of collapsing it into one score.",
+      "Framed confidence as triage support, not a calibrated probability.",
     ],
-    challenges: [
-      "PubMed/PMC retrieval and BioMistral inference can be slow.",
-      "Colab works for maintenance but is not a stable production worker.",
-      "Queue state, database backup, and Drive sync need careful handling.",
-      "The confidence score is evidence-support for triage, not a calibrated probability.",
-      "The workflow needs to be understandable for lab members who are not maintaining the code.",
-    ],
-    contribution: [
-      "Cleaned up and documented the maintenance workflow around queue processing, monthly refreshes, and Drive handoff.",
-      "Worked on the Hugging Face interface for search, requests, queue status, evidence tables, notes, and CSV export.",
-      "Organized the LLM classification workflow, rule/LLM diagnostics, and database-backed review state.",
-      "Kept the project framed as evidence triage, not full automation or clinical decision support.",
-    ],
-    tradeoffs: [
-      "The live Space is password protected, so the portfolio uses repo screenshots rather than a public app link.",
-      "The system is not a generic vector-database RAG product and has not yet been evaluated against a formal gold-label benchmark.",
-      "GPU-backed processing is handled outside the CPU-only website.",
-    ],
-    learned:
-      "For research-facing LLM tools, the important engineering work is often queue state, evidence visibility, and human review routing.",
-    demo:
-      "The screenshots show the Hugging Face website, evidence-ranked results, and planned review-routing views from the public repository.",
-    future: [
-      "Create a manually reviewed gold-label set.",
-      "Report precision, recall, F1, and disagreement cases.",
-      "Add a verifier pass for weak evidence and rule/LLM disagreement.",
-      "Move routine refreshes from Colab to a scheduled GPU worker when stable compute is available.",
-    ],
+    limits:
+      "The system supports evidence review; it is not a clinical decision tool and does not yet have a formal gold-label benchmark.",
     gallery: [
-      asset("case-assets/pubmed/demo-results.png"),
       asset("case-assets/pubmed/demo-home.png"),
-      asset("case-assets/pubmed/workflow-roadmap.png"),
       asset("case-assets/pubmed/review-queue.png"),
+      asset("case-assets/pubmed/workflow-roadmap.png"),
     ],
   },
   {
     slug: "pancreas-he-pathology",
+    label: "Biomedical computer vision",
     title: "Pancreas H&E Pathology Model",
-    type: "Biomedical ML",
     deck:
-      "A computer vision workflow for H&E tiles, with validation, threshold tuning, and model-card notes.",
-    image: asset("case-assets/pathology/pipeline_overview.png"),
+      "A supervised tissue-classification pipeline built around leakage control, held-out-slide evaluation, and interpretable threshold tuning.",
+    image: asset("case-assets/pathology/threshold_tuning_summary.png"),
+    imageAlt: "Threshold tuning results for the H and E pathology classifier",
     repo: "https://github.com/rf2960/pancreas-he-pathology",
-    artifact: null,
-    tags: ["Computer Vision", "WideResNet", "Validation", "QuPath", "Model Card"],
-    stats: [
+    metrics: [
       ["43,213", "annotated tiles"],
-      ["39,944", "held-out predictions"],
-      ["+39%", "macro-F1 lift"],
+      ["5", "tissue classes"],
+      ["0.413 to 0.573", "held-out macro-F1"],
     ],
+    tags: ["PyTorch", "WideResNet", "scikit-learn", "QuPath", "Validation"],
     problem:
-      "Histopathology data needs careful validation because tiles are slide-correlated, classes are imbalanced, and raw scans are not always publishable.",
+      "Pathology tiles are slide-correlated and class-imbalanced, so a strong-looking random split can hide leakage and weak rare-class behavior.",
     built:
-      "A public workflow around QuPath annotation export, coordinate-aware tile parsing, WideResNet training, leave-one-slide-out validation, threshold tuning, model-card notes, and figure generation.",
+      "I built coordinate-aware data preparation, an ImageNet-pretrained WideResNet-50-2 classifier, class balancing, leave-one-slide-out validation, threshold tuning, and reproducible evaluation artifacts.",
     decisions: [
-      "Validation design is documented explicitly.",
-      "Public artifacts avoid exposing private slide data.",
-      "Threshold tuning is presented as research evidence, not clinical deployment.",
+      "Used held-out tissue evaluation instead of relying on random tile splits.",
+      "Reported macro-F1 alongside accuracy to keep rare classes visible.",
+      "Kept private slide data out of the public repository while publishing the workflow and figures.",
     ],
-    tradeoffs: [
-      "The model is research-grade and not clinically deployable.",
-      "Rare classes still make macro F1 more meaningful than accuracy alone.",
-    ],
-    learned:
-      "The strongest parts of the project were leakage control, documentation, and clear limits.",
+    limits:
+      "This is research software, not a clinically validated model. The public repository documents the validation boundary explicitly.",
     gallery: [
-      asset("case-assets/pathology/threshold_tuning_summary.png"),
+      asset("case-assets/pathology/pipeline_overview.png"),
+      asset("case-assets/pathology/example_tile_mosaic.png"),
       asset("case-assets/pathology/qupath_to_ml_workflow.png"),
     ],
   },
   {
     slug: "stardist-nuclear-segmentation",
+    label: "Research tooling",
     title: "StarDist Nuclear Segmentation",
-    type: "Research tooling",
     deck:
-      "A tissue microarray segmentation workflow with a browser viewer for reviewing detections.",
-    image: asset("case-assets/pathology/stardist-7-cores-overview-cover.png"),
+      "A high-resolution tissue-microarray workflow that pairs large-scale nuclear segmentation with a browser-based spatial QA viewer.",
+    image: asset("case-assets/pathology/stardist-selected-patch-core1-r3-c2.png"),
+    imageAlt: "Detected cell nuclei overlaid on a high-resolution H and E tissue patch",
     repo: "https://github.com/rf2960/stardist-nuclear-segmentation",
     artifact: asset("stardist-tma-viewer.html"),
-    artifactLabel: "Viewer",
-    tags: ["StarDist", "OpenSlide", "Pathology", "HTML Viewer", "QA"],
-    stats: [
-      ["82K+", "nuclear masks"],
-      ["7", "TMA cores"],
-      ["HTML", "review artifact"],
+    metrics: [
+      ["80K+", "nuclear masks"],
+      ["7", "tissue cores"],
+      ["Browser QA", "spatial review"],
     ],
+    tags: ["StarDist", "OpenSlide", "Pathology", "HTML / JS", "Spatial QA"],
     problem:
-      "Segmentation output is hard to review from aggregate counts alone.",
+      "Whole-slide and tissue-microarray output is too large to validate from summary tables alone; researchers need to inspect where detections occur.",
     built:
-      "A workflow for OpenSlide ingestion, StarDist inference, stain-gated filtering, overlap cleanup, and a shareable HTML viewer.",
+      "I implemented slide-region processing, mask and centroid export, spatial overlays, and an interactive browser viewer that lets collaborators move from core-level context to individual patches.",
     decisions: [
-      "Treat visual QA as part of the pipeline.",
-      "Keep the viewer self-contained so it can be opened without a local Python setup.",
+      "Kept the full-resolution processing pipeline separate from the lightweight public viewer.",
+      "Published real model output rather than a decorative demo.",
+      "Designed the artifact for visual QA before downstream quantitative analysis.",
     ],
-    tradeoffs: [
-      "The viewer uses a public subset rather than the complete private slide collection.",
-      "Segmentation still depends on stain quality, thresholds, and core detection.",
-    ],
-    learned:
-      "For biomedical tools, review interfaces help people judge whether outputs are plausible.",
+    limits:
+      "The masks are model-generated research artifacts and still require domain review before biological interpretation.",
     gallery: [
       asset("case-assets/pathology/stardist-core1-overview-detections.png"),
-      asset("case-assets/pathology/stardist-selected-patch-core1-r3-c2.png"),
+      asset("case-assets/pathology/stardist-7-cores-overview-cover.png"),
     ],
   },
+];
+
+const supportingProjects = [
   {
-    slug: "venture-outcomes",
+    title: "Finance News Analyzer",
+    type: "RAG workflow",
+    description:
+      "A source-visible Streamlit workflow for ticker news retrieval, evidence packets, and short-horizon signal evaluation.",
+    image: asset("case-assets/finance/finsight-streamlit-market-scan.png"),
+    repo: "https://github.com/rf2960/finance-news-analyzer",
+    artifact: asset("finance-news-demo.html"),
+  },
+  {
     title: "Venture Outcomes Under Censoring",
-    type: "Data storytelling",
-    deck:
-      "An interactive report on startup outcomes, cohort timing, and survivorship bias.",
+    type: "Interactive data story",
+    description:
+      "A cohort-aware view of startup outcomes that makes timing, survivorship bias, and incomplete observation explicit.",
     image: asset("case-assets/investments/venture-artifact-cohort-section.png"),
     repo: "https://github.com/rf2960/market-investment-visualization",
     artifact: "https://rf2960.github.io/market-investment-visualization/",
-    artifactLabel: "Report",
-    tags: ["Data Visualization", "Cohorts", "Survivorship Bias", "HTML"],
-    stats: [
-      ["HTML", "published report"],
-      ["SVG", "static exports"],
-      ["0", "causal claims"],
-    ],
-    problem:
-      "Startup outcome data can invite misleading rankings when young companies are compared with mature cohorts.",
-    built:
-      "An interactive report around founding cohort, funding depth, market fingerprints, and interpretation under survivorship bias.",
-    decisions: [
-      "Use mature cohorts for more interpretable comparisons.",
-      "Keep the language descriptive rather than causal.",
-      "Organize the report around a few interpretable views.",
-    ],
-    tradeoffs: [
-      "The dataset is static and incomplete.",
-      "Funding is aggregated, not a time-series treatment model.",
-    ],
-    learned:
-      "Good analysis often starts by removing the easy but misleading conclusion.",
-    gallery: [
-      asset("case-assets/investments/venture-artifact-overview-section.png"),
-      asset("case-assets/investments/venture-artifact-markets-section.png"),
-    ],
   },
 ];
 
 const publications = [
   {
-    title: "Leveraging Mathematical Modelling to Evaluate Malaria Vaccination Roll-out Strategies in Cameroon",
-    venue: "SSRN working paper, posted May 13, 2025",
-    tag: "Working paper",
+    type: "Working paper",
+    title:
+      "Leveraging Mathematical Modelling to Evaluate Malaria Vaccination Roll-out Strategies in Cameroon",
     authors: "Ruochen Feng, Qing Han, Sarafa A. Iyaniwura, Jude D. Kong",
+    venue: "SSRN, 2025",
     link: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5250090",
-    description:
-      "A mathematical modeling study evaluating malaria vaccination roll-out strategies in Cameroon, connecting transmission dynamics with public-health decision questions.",
   },
   {
-    title: "A Novel Kalman Filter Algorithm Using Stance Detection for an Inertial Navigation System",
-    venue: "Lecture Notes in Electrical Engineering, Springer Singapore, CSPS 2020, pp. 1968-1976",
-    tag: "Conference chapter",
+    type: "Conference chapter",
+    title:
+      "A Novel Kalman Filter Algorithm Using Stance Detection for an Inertial Navigation System",
     authors: "Zhijian Shi, Ruochen Feng, Rui Lin, Gareth Peter Lewis",
+    venue: "Lecture Notes in Electrical Engineering, Springer, 2020",
     link: "https://link.springer.com/chapter/10.1007/978-981-15-8411-4_260",
-    description:
-      "A Springer conference chapter on stance-detection-assisted Kalman filtering for inertial navigation estimation.",
   },
 ];
 
-const researchMoments = [
-  {
-    image: asset("research-activity-poster.jpg"),
-    caption: "IHMPE Research & Impact Day 2025",
-    note:
-      "Poster presentation on mathematical modeling for malaria vaccination roll-out strategies in Cameroon.",
-  },
-  {
-    image: asset("research-activity-group.jpg"),
-    caption: "Research & impact community",
-    note:
-      "A small moment from the same research setting, included as context rather than personal branding.",
-  },
-];
-
-const ongoingWork = {
-  title: "AI Organoid Counter",
-  tag: "Ongoing",
-  image: asset("case-assets/research/organoid-counter.svg"),
-  link: "https://github.com/ReyaLab/AI_Organoid_Counter",
-  description:
-    "An in-progress Python tool that uses a fine-tuned SegFormer segmentation model to count organoids in brightfield microscopy images.",
-  details: [
-    "Batch-oriented analysis for folders of microscopy images.",
-    "GUI workflow built around model selection, tiling, masks, and spreadsheet outputs.",
-    "The public repo is active and still in progress.",
-  ],
-};
-
-const aboutNotes = [
-  {
-    title: "Education",
-    body:
-      "M.S. Data Science at Columbia University. H.B.Sc. from the University of Toronto, with a Mathematics and Statistics double major and Computer Science minor.",
-  },
-  {
-    title: "Research",
-    body:
-      "Machine learning researcher at Columbia University Irving Medical Center, working across biomedical imaging, single-cell data, public-health modeling, biomedical NLP, and lab-facing tools.",
-  },
-  {
-    title: "Industry",
-    body:
-      "Incoming Data Scientist Intern at Google Maps, working on Navigation Trips forecasting. Previous internships covered financial data pipelines, SQL validation, and market-risk analysis.",
-  },
-  {
-    title: "Current work",
-    body:
-      "Current work includes RAG workflows, PubMed evidence pipelines, pathology-image models, forecasting experiments, and visual data reports.",
-  },
-];
-
-function clamp(value, min, max) {
-  return Math.min(max, Math.max(min, value));
-}
-
-function useNarrativeMotion() {
-  const [chapter, setChapter] = useState("identity");
+function App() {
+  const [activeSection, setActiveSection] = useState("home");
+  const [activeProject, setActiveProject] = useState(null);
 
   useEffect(() => {
-    const root = document.documentElement;
-    const update = () => {
-      const max = Math.max(1, document.body.scrollHeight - window.innerHeight);
-      const progress = clamp(window.scrollY / max, 0, 1);
-      const intro = clamp(window.scrollY / Math.max(1, window.innerHeight * 0.82), 0, 1);
-      root.style.setProperty("--story-progress", progress.toFixed(4));
-      root.style.setProperty("--intro-progress", intro.toFixed(4));
-    };
-
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
-  useEffect(() => {
+    const sectionIds = ["home", ...navItems.map((item) => item.id), "contact"];
     const observer = new IntersectionObserver(
       (entries) => {
         const visible = entries
           .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target?.id) setChapter(visible.target.id);
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) setActiveSection(visible[0].target.id);
       },
-      { threshold: [0.28, 0.45, 0.62] },
+      { rootMargin: "-20% 0px -62% 0px", threshold: [0.05, 0.25, 0.5] },
     );
 
-    chapters.forEach(({ id }) => {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
+    sectionIds.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
     });
-
     return () => observer.disconnect();
   }, []);
 
-  return chapter;
-}
-
-function scrollToChapter(id, behavior = "smooth") {
-  document.getElementById(id)?.scrollIntoView({ behavior, block: "start" });
-}
-
-function App() {
-  const [focusedProject, setFocusedProject] = useState(null);
-  const chapter = useNarrativeMotion();
-
   useEffect(() => {
-    document.title = "Ruochen Feng - Data Science, ML, and Applied AI";
-    const description = document.querySelector('meta[name="description"]');
-    description?.setAttribute(
-      "content",
-      "Ruochen Feng's work in data science, machine learning, applied AI, biomedical research tooling, and data products.",
-    );
+    const openFromPath = () => {
+      const slug = window.location.pathname.match(/^\/projects\/([^/]+)\/?$/)?.[1];
+      setActiveProject(projects.find((project) => project.slug === slug) || null);
+    };
+    openFromPath();
+    window.addEventListener("popstate", openFromPath);
+    return () => window.removeEventListener("popstate", openFromPath);
   }, []);
 
-  useEffect(() => {
-    const path = window.location.pathname;
-    const slug = path.startsWith("/projects/")
-      ? window.location.pathname.replace("/projects/", "")
-      : "";
-    const project = projects.find((item) => item.slug === slug);
-    if (project) {
-      setFocusedProject(project);
-      window.history.replaceState({}, "", "/");
-      setTimeout(() => scrollToChapter("work", "auto"), 120);
-      return;
-    }
+  const openProject = (project) => {
+    setActiveProject(project);
+    window.history.pushState({ project: project.slug }, "", `/projects/${project.slug}`);
+  };
 
-    const chapterByPath = {
-      "/about": "about",
-      "/projects": "work",
-      "/research": "research",
-      "/publications": "research",
-      "/experience": "ongoing",
-      "/creative": "ongoing",
-      "/lab": "ongoing",
-      "/ongoing": "ongoing",
-      "/contact": "contact",
-    };
-    const hashChapter = window.location.hash.replace("#", "");
-    const target = chapters.some((item) => item.id === hashChapter)
-      ? hashChapter
-      : chapterByPath[path];
-    if (target) setTimeout(() => scrollToChapter(target, "auto"), 160);
-  }, []);
-
-  function openProject(project) {
-    const run = () => setFocusedProject(project);
-    if (document.startViewTransition) {
-      document.startViewTransition(run);
-    } else {
-      run();
-    }
-  }
-
-  function closeProject() {
-    const run = () => setFocusedProject(null);
-    if (document.startViewTransition) {
-      document.startViewTransition(run);
-    } else {
-      run();
-    }
-  }
-
-  useEffect(() => {
-    if (!focusedProject) return undefined;
-
-    const previousOverflow = document.body.style.overflow;
-    const onKeyDown = (event) => {
-      if (event.key === "Escape") closeProject();
-    };
-
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [focusedProject]);
+  const closeProject = () => {
+    setActiveProject(null);
+    window.history.pushState({}, "", "/");
+  };
 
   return (
-    <div className="narrative-shell" data-chapter={chapter} data-focus={focusedProject ? "open" : "closed"}>
-      <div className="story-field" aria-hidden="true" />
-      <CompactIdentity chapter={chapter} />
-      <ChapterNav chapter={chapter} />
-
+    <div className="site-shell">
+      <SiteHeader activeSection={activeSection} />
       <main>
-        <Landing />
-        <About />
-        <SelectedWork onOpenProject={openProject} focusedSlug={focusedProject?.slug} />
+        <Hero />
+        <ProofStrip />
+        <Experience />
+        <SelectedWork openProject={openProject} />
         <Research />
-        <Ongoing />
-        <Ending />
+        <About />
+        <Contact />
       </main>
-
-      {focusedProject && <ProjectFocus project={focusedProject} onClose={closeProject} />}
+      {activeProject ? (
+        <ProjectDialog project={activeProject} onClose={closeProject} />
+      ) : null}
     </div>
   );
 }
 
-function CompactIdentity({ chapter }) {
+function SiteHeader({ activeSection }) {
   return (
-    <button
-      className="compact-identity"
-      type="button"
-      onClick={() => scrollToChapter("identity")}
-      aria-label="Return to opening"
-      data-visible={chapter === "identity" ? "false" : "true"}
-    >
-      <LogoMark />
-      <span>Ruochen Feng</span>
-    </button>
-  );
-}
-
-function LogoMark() {
-  return (
-    <span className="logo-mark" aria-hidden="true">
-      RF
-    </span>
-  );
-}
-
-function ChapterNav({ chapter }) {
-  return (
-    <nav className="chapter-nav" aria-label="Narrative sections">
-      {chapters.map((item) => (
-        <button
-          key={item.id}
-          type="button"
-          className={chapter === item.id ? "active" : ""}
-          onClick={() => scrollToChapter(item.id)}
-        >
-          {item.label}
-        </button>
-      ))}
-      <a href={links.resume} target="_blank" rel="noreferrer">
+    <header className="site-header">
+      <a className="brand" href="#home" aria-label="Ruochen Feng, home">
+        <span className="brand-mark">RF</span>
+        <span className="brand-name">Ruochen Feng</span>
+      </a>
+      <nav className="site-nav" aria-label="Primary navigation">
+        {navItems.map((item) => (
+          <a
+            className={activeSection === item.id ? "active" : ""}
+            href={`#${item.id}`}
+            key={item.id}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+      <a className="header-resume" href={links.resume} target="_blank" rel="noreferrer">
         Resume
       </a>
-    </nav>
+    </header>
   );
 }
 
-function Landing() {
+function Hero() {
   return (
-    <section className="stage landing-stage" id="identity" aria-label="Identity">
-      <div className="hero-name-wrap">
-        <LogoMark />
-        <p className="stage-kicker">Data Science / Machine Learning / Applied AI</p>
-        <h1 className="hero-name">
-          <span>Ruochen</span>
-          <span>Feng</span>
-        </h1>
-        <p className="identity-line">
-          I work on data pipelines, ML systems, biomedical research tools, and LLM-assisted applications.
+    <section className="hero section-frame" id="home" aria-labelledby="hero-title">
+      <div className="hero-content">
+        <p className="eyebrow">
+          <span className="status-dot" aria-hidden="true" />
+          Data Scientist Intern at Google Maps
         </p>
+        <h1 id="hero-title">
+          Ruochen
+          <br />
+          Feng
+        </h1>
+        <p className="hero-lede">
+          I build reliable ML systems that connect messy data, rigorous evaluation,
+          and decisions people can act on.
+        </p>
+        <p className="hero-context">
+          Columbia M.S. in Data Science. Working across forecasting, model
+          observability, biomedical ML, and evidence-grounded AI.
+        </p>
+        <div className="hero-actions" aria-label="Primary links">
+          <a className="button primary" href="#work">
+            View selected work
+          </a>
+          <a className="button secondary" href={links.resume} target="_blank" rel="noreferrer">
+            Resume
+          </a>
+          <a className="text-link" href={links.github} target="_blank" rel="noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
-      <div className="scroll-cue" aria-hidden="true">
-        <span>Scroll</span>
-        <i />
+      <div className="hero-identity" aria-label="Profile summary">
+        <img src={asset("ruochen-photo.jpg")} alt="Ruochen Feng" />
+        <div>
+          <strong>ML systems · Forecasting · Applied AI</strong>
+          <span>New York metro · Expected Dec 2026</span>
+        </div>
+      </div>
+      <a className="hero-next" href="#experience">
+        Explore experience <span aria-hidden="true">↓</span>
+      </a>
+    </section>
+  );
+}
+
+function ProofStrip() {
+  return (
+    <section className="proof-strip" aria-label="Selected impact">
+      <div className="proof-inner">
+        {proofPoints.map(([value, label]) => (
+          <div className="proof-point" key={label}>
+            <strong>{value}</strong>
+            <span>{label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Experience() {
+  const [google, ...earlier] = experiences;
+  return (
+    <section className="experience-section section-band" id="experience">
+      <div className="section-frame">
+        <SectionHeading
+          index="01"
+          kicker="Experience"
+          title="From data pipelines to production-scale ML."
+          description="My work has moved steadily closer to the full system: data quality, modeling, evaluation, monitoring, and the interface people use to understand results."
+        />
+
+        <article className="google-feature">
+          <div className="experience-meta">
+            <p>Current role</p>
+            <span>{google.period}</span>
+            <span>{google.location}</span>
+          </div>
+          <div className="google-main">
+            <p className="google-wordmark">Google Maps</p>
+            <h3>{google.role}</h3>
+            <p className="google-summary">{google.summary}</p>
+            <ul>
+              {google.bullets.map((bullet) => (
+                <li key={bullet}>{bullet}</li>
+              ))}
+            </ul>
+            <div className="tag-row tag-row-dark">
+              {google.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
+          </div>
+        </article>
+
+        <div className="experience-list">
+          {earlier.map((item) => (
+            <article className="experience-item" key={`${item.company}-${item.role}`}>
+              <div className="experience-date">
+                <span>{item.period}</span>
+                <small>{item.location}</small>
+              </div>
+              <div>
+                <p className="experience-company">{item.company}</p>
+                <h3>{item.role}</h3>
+              </div>
+              <p>{item.summary}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SelectedWork({ openProject }) {
+  return (
+    <section className="work-section section-band" id="work">
+      <div className="section-frame">
+        <SectionHeading
+          index="02"
+          kicker="Selected work"
+          title="Systems with evidence, not just demos."
+          description="Three projects chosen for what they reveal about how I work: define the decision, build the pipeline, expose uncertainty, and document the boundary."
+        />
+        <div className="project-list">
+          {projects.map((project, index) => (
+            <ProjectRow
+              index={index}
+              key={project.slug}
+              project={project}
+              onOpen={() => openProject(project)}
+            />
+          ))}
+        </div>
+
+        <div className="supporting-work">
+          <div className="supporting-heading">
+            <p className="section-kicker">Additional systems</p>
+            <h3>More ways I explore data products.</h3>
+          </div>
+          <div className="supporting-grid">
+            {supportingProjects.map((project) => (
+              <article className="supporting-project" key={project.title}>
+                <img src={project.image} alt="" loading="lazy" />
+                <div>
+                  <span>{project.type}</span>
+                  <h4>{project.title}</h4>
+                  <p>{project.description}</p>
+                  <div className="inline-links">
+                    <a href={project.repo} target="_blank" rel="noreferrer">
+                      GitHub <span aria-hidden="true">↗</span>
+                    </a>
+                    <a href={project.artifact} target="_blank" rel="noreferrer">
+                      View artifact <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ProjectRow({ index, project, onOpen }) {
+  return (
+    <article className={`project-row ${index % 2 ? "project-row-reverse" : ""}`}>
+      <button
+        className="project-media"
+        onClick={onOpen}
+        type="button"
+        aria-label={`Open ${project.title} case study`}
+      >
+        <img src={project.image} alt={project.imageAlt} loading="lazy" />
+        <span>Open case study</span>
+      </button>
+      <div className="project-copy">
+        <p className="project-index">
+          0{index + 1} <span>{project.label}</span>
+        </p>
+        <h3>{project.title}</h3>
+        <p className="project-deck">{project.deck}</p>
+        <div className="project-metrics" aria-label={`${project.title} metrics`}>
+          {project.metrics.map(([value, label]) => (
+            <div key={label}>
+              <strong>{value}</strong>
+              <span>{label}</span>
+            </div>
+          ))}
+        </div>
+        <div className="tag-row">
+          {project.tags.map((tag) => (
+            <span key={tag}>{tag}</span>
+          ))}
+        </div>
+        <div className="project-actions">
+          <button className="button primary" type="button" onClick={onOpen}>
+            Case details
+          </button>
+          <a className="text-link" href={project.repo} target="_blank" rel="noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+          {project.artifact ? (
+            <a className="text-link" href={project.artifact} target="_blank" rel="noreferrer">
+              Live viewer <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function Research() {
+  return (
+    <section className="research-section section-band" id="research">
+      <div className="section-frame">
+        <SectionHeading
+          index="03"
+          kicker="Research"
+          title="Models are useful when the question stays visible."
+          description="My research spans public-health modeling, biomedical imaging, and research tools. The common thread is disciplined evaluation tied to a real scientific decision."
+        />
+        <div className="research-layout">
+          <div className="publication-list">
+            {publications.map((paper) => (
+              <article className="publication" key={paper.title}>
+                <p>{paper.type}</p>
+                <h3>{paper.title}</h3>
+                <span>{paper.authors}</span>
+                <div>
+                  <small>{paper.venue}</small>
+                  <a href={paper.link} target="_blank" rel="noreferrer">
+                    Read paper <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+          <figure className="research-moment">
+            <img
+              src={asset("research-impact-day-poster.jpg")}
+              alt="Ruochen Feng presenting malaria vaccination modeling research at IHMPE Research and Impact Day"
+              loading="lazy"
+            />
+            <figcaption>
+              <span>IHMPE Research & Impact Day 2025</span>
+              Poster presentation on malaria vaccination roll-out strategies in
+              Cameroon.
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   );
@@ -532,336 +555,241 @@ function Landing() {
 
 function About() {
   return (
-    <section className="stage about-stage" id="about" aria-label="About Ruochen Feng">
-      <div className="chapter-label">01 / About</div>
-      <div className="about-intro">
-        <h2>ML systems, data tools, and applied research.</h2>
-        <p>
-          I work on projects where models, data, and interfaces have to work
-          together.
-        </p>
-      </div>
-      <div className="about-body">
-        <div className="about-notes">
-          {aboutNotes.map((item) => (
-            <article className="about-note" key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
+    <section className="about-section section-band" id="about">
+      <div className="section-frame">
+        <SectionHeading
+          index="04"
+          kicker="About"
+          title="A data scientist who likes the whole system."
+          description="I am most useful at the boundaries: between analysis and engineering, research and product, model output and the person who has to trust it."
+        />
+
+        <div className="about-grid">
+          <div className="education">
+            <p className="section-kicker">Education</p>
+            <article>
+              <span>Expected Dec 2026</span>
+              <h3>Columbia University</h3>
+              <p>M.S. in Data Science · GPA 3.83 / 4.00</p>
             </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function SelectedWork({ onOpenProject, focusedSlug }) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const activeProject = projects[activeIndex];
-
-  function moveProject(direction) {
-    setActiveIndex((index) => (index + direction + projects.length) % projects.length);
-  }
-
-  return (
-    <section className="stage work-stage" id="work" aria-label="Selected work">
-      <div className="chapter-label">02 / Selected work</div>
-      <div className="work-heading">
-        <h2>Selected work</h2>
-        <p>
-          A small set of projects across applied AI, biomedical ML, research
-          tooling, and data analysis.
-        </p>
-      </div>
-      <div className="work-controls" aria-label="Project carousel controls">
-        <button type="button" onClick={() => moveProject(-1)} aria-label="Previous project">
-          Previous
-        </button>
-        <span>
-          {String(activeIndex + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
-        </span>
-        <button type="button" onClick={() => moveProject(1)} aria-label="Next project">
-          Next
-        </button>
-      </div>
-      <div className="work-carousel" aria-live="polite">
-        <div className="work-rail" style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}>
-          {projects.map((project, index) => (
-            <article className="work-slide" key={project.slug} aria-hidden={activeIndex !== index}>
-              <button
-                className="work-card"
-                type="button"
-                tabIndex={activeIndex === index ? 0 : -1}
-                onClick={() => onOpenProject(project)}
-                style={{
-                  viewTransitionName: focusedSlug === project.slug ? "none" : `project-${project.slug}`,
-                }}
-              >
-                <span className="work-count">{String(index + 1).padStart(2, "0")}</span>
-                <span className="work-copy">
-                  <span>{project.type}</span>
-                  <strong>{project.title}</strong>
-                  <em>{project.deck}</em>
-                  {project.tags && (
-                    <span className="work-tags">
-                      {project.tags.slice(0, 5).map((tag) => (
-                        <i key={tag}>{tag}</i>
-                      ))}
-                    </span>
-                  )}
-                  <span className="work-action-row">
-                    {project.repo && <i>GitHub</i>}
-                    {project.artifact && <i>{project.artifactLabel || "Demo"}</i>}
-                    {project.report && <i>Report</i>}
-                  </span>
-                </span>
-                <span className="work-image">
-                  <img
-                    src={project.image}
-                    alt={`${project.title} preview`}
-                    loading={index === 0 ? "eager" : "lazy"}
-                  />
-                </span>
-              </button>
+            <article>
+              <span>2021 - 2025</span>
+              <h3>University of Toronto</h3>
+              <p>
+                H.B.Sc. with High Distinction · Mathematics & Statistics double
+                major · Computer Science minor · GPA 3.94 / 4.00
+              </p>
             </article>
-          ))}
-        </div>
-      </div>
-      <div className="work-dots" aria-label="Choose a project">
-        {projects.map((project, index) => (
-          <button
-            key={project.slug}
-            type="button"
-            className={activeIndex === index ? "active" : ""}
-            onClick={() => setActiveIndex(index)}
-            aria-label={`Show ${project.title}`}
-          />
-        ))}
-      </div>
-      <p className="work-current">{activeProject.title}</p>
-    </section>
-  );
-}
-
-function ProjectFocus({ project, onClose }) {
-  return (
-    <div className="focus-layer" role="dialog" aria-modal="true" aria-labelledby="project-title">
-      <button className="focus-backdrop" type="button" onClick={onClose} aria-label="Close project" />
-      <article className="focus-panel" style={{ viewTransitionName: `project-${project.slug}` }}>
-        <header className="focus-header">
-          <button className="close-button" type="button" onClick={onClose}>
-            Close
-          </button>
-          <p>{project.type}</p>
-        </header>
-        <div className="focus-hero">
-          <div>
-            <h2 id="project-title">{project.title}</h2>
-            <p>{project.deck}</p>
-            {project.tags && (
-              <div className="focus-tags" aria-label={`${project.title} tags`}>
-                {project.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
-            )}
-            <div className="focus-actions">
-              {project.repo && (
-                <a href={project.repo} target="_blank" rel="noreferrer">
-                  GitHub
-                </a>
-              )}
-              {project.artifact && (
-                <a href={project.artifact} target="_blank" rel="noreferrer">
-                  {project.artifactLabel || "Open artifact"}
-                </a>
-              )}
-              {project.report && (
-                <a href={project.report} target="_blank" rel="noreferrer">
-                  Report
-                </a>
-              )}
-            </div>
           </div>
-          <a
-            className="focus-media"
-            href={project.image}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Open full-size ${project.title} preview`}
-          >
-            <img src={project.image} alt={`${project.title} preview`} />
+
+          <div className="capabilities">
+            <p className="section-kicker">Working toolkit</p>
+            <Capability
+              title="Forecasting & analytics"
+              text="Backcasting, time series, feature engineering, experimentation, causal inference"
+            />
+            <Capability
+              title="ML systems"
+              text="PyTorch, scikit-learn, TensorFlow, evaluation, monitoring, diagnostic tooling"
+            />
+            <Capability
+              title="Data platforms"
+              text="Python, SQL, Spark, Kafka, GCP Vertex AI, AWS, PostgreSQL"
+            />
+            <Capability
+              title="Applied AI"
+              text="RAG, structured outputs, tool calling, human review, evidence-grounded workflows"
+            />
+          </div>
+        </div>
+
+        <div className="trajectory">
+          <div className="trajectory-intro">
+            <p className="section-kicker">Evolution path</p>
+            <h3>What I am building toward.</h3>
+          </div>
+          <ol>
+            <li>
+              <span>01</span>
+              <strong>Reliable foundations</strong>
+              <p>Data contracts, quality checks, reproducible pipelines, and honest baselines.</p>
+            </li>
+            <li>
+              <span>02</span>
+              <strong>Decision-aware models</strong>
+              <p>Evaluation that reflects the user, failure mode, and cost of being wrong.</p>
+            </li>
+            <li>
+              <span>03</span>
+              <strong>Inspectable AI systems</strong>
+              <p>Tools that expose evidence, uncertainty, and the path from signal to action.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Capability({ title, text }) {
+  return (
+    <article>
+      <h3>{title}</h3>
+      <p>{text}</p>
+    </article>
+  );
+}
+
+function Contact() {
+  return (
+    <footer className="contact-section" id="contact">
+      <div className="section-frame contact-inner">
+        <div>
+          <p className="section-kicker">Contact</p>
+          <h2>Let&apos;s build something that holds up.</h2>
+          <p>
+            I am interested in early-career data science, machine learning, and
+            applied AI roles where rigorous analysis meets real systems.
+          </p>
+        </div>
+        <div className="contact-links">
+          <a href={links.email}>rf2960@columbia.edu</a>
+          <a href={links.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+          <a href={links.github} target="_blank" rel="noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <a href={links.resume} target="_blank" rel="noreferrer">
+            Resume <span aria-hidden="true">↗</span>
           </a>
         </div>
+      </div>
+      <div className="footer-line section-frame">
+        <span>Ruochen Feng · New York metro</span>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </footer>
+  );
+}
 
-        <div className="focus-stats">
-          {project.stats.map(([value, label]) => (
-            <div key={label}>
-              <strong>{value}</strong>
-              <span>{label}</span>
+function SectionHeading({ index, kicker, title, description }) {
+  return (
+    <header className="section-heading">
+      <p className="section-index">{index}</p>
+      <div>
+        <p className="section-kicker">{kicker}</p>
+        <h2>{title}</h2>
+      </div>
+      <p className="section-description">{description}</p>
+    </header>
+  );
+}
+
+function ProjectDialog({ project, onClose }) {
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [onClose]);
+
+  return (
+    <div className="case-layer" role="dialog" aria-modal="true" aria-labelledby="case-title">
+      <button className="case-backdrop" type="button" onClick={onClose} aria-label="Close case study" />
+      <article className="case-panel">
+        <header className="case-header">
+          <div>
+            <p>{project.label}</p>
+            <h2 id="case-title">{project.title}</h2>
+          </div>
+          <button
+            className="case-close"
+            type="button"
+            onClick={onClose}
+            ref={closeRef}
+            aria-label="Close case study"
+            title="Close"
+          >
+            ×
+          </button>
+        </header>
+        <div className="case-hero">
+          <img src={project.image} alt={project.imageAlt} />
+          <div>
+            <p>{project.deck}</p>
+            <div className="project-metrics">
+              {project.metrics.map(([value, label]) => (
+                <div key={label}>
+                  <strong>{value}</strong>
+                  <span>{label}</span>
+                </div>
+              ))}
             </div>
-          ))}
+            <div className="project-actions">
+              <a className="button primary" href={project.repo} target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+              {project.artifact ? (
+                <a
+                  className="button secondary"
+                  href={project.artifact}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Live viewer
+                </a>
+              ) : null}
+            </div>
+          </div>
         </div>
-
-        <div className="focus-gallery">
-          {project.gallery.map((src, index) => (
-            <a
-              className="focus-gallery-item"
-              key={src}
-              href={src}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`Open full-size ${project.title} visual ${index + 1}`}
-            >
-              <img src={src} alt={`${project.title} visual ${index + 1}`} loading="lazy" />
-            </a>
-          ))}
+        <div className="case-content">
+          <section>
+            <p className="section-kicker">Problem</p>
+            <h3>What needed to change</h3>
+            <p>{project.problem}</p>
+          </section>
+          <section>
+            <p className="section-kicker">System</p>
+            <h3>What I built</h3>
+            <p>{project.built}</p>
+          </section>
+          <section className="case-wide">
+            <p className="section-kicker">Engineering judgment</p>
+            <h3>Decisions that shaped the work</h3>
+            <ul>
+              {project.decisions.map((decision) => (
+                <li key={decision}>{decision}</li>
+              ))}
+            </ul>
+          </section>
+          <section className="case-wide case-limit">
+            <p className="section-kicker">Boundary</p>
+            <h3>What this does not claim</h3>
+            <p>{project.limits}</p>
+          </section>
         </div>
-
-        <div className="focus-grid">
-          {project.overview && <FocusBlock title="Overview" body={project.overview} wide />}
-          <FocusBlock title="Context" body={project.problem} />
-          <FocusBlock title="System / Method" body={project.built} />
-          {project.mlMethod && <FocusBlock title="Method notes" body={project.mlMethod} wide />}
-          {project.workflow && <FocusList title="Workflow" items={project.workflow} ordered wide />}
-          {project.challenges && <FocusList title="Challenges" items={project.challenges} wide />}
-          {project.contribution && <FocusList title="My role" items={project.contribution} wide />}
-          {project.decisions && <FocusList title="Notes" items={project.decisions} />}
-          {project.tradeoffs && <FocusList title="Current status" items={project.tradeoffs} />}
-          {project.future && <FocusList title="Next steps" items={project.future} wide />}
+        <div className="case-gallery">
+          {project.gallery.map((image, index) => (
+            <img
+              src={image}
+              alt={`${project.title} supporting artifact ${index + 1}`}
+              loading="lazy"
+              key={image}
+            />
+          ))}
         </div>
       </article>
     </div>
-  );
-}
-
-function FocusBlock({ title, body, wide = false }) {
-  return (
-    <section className={wide ? "focus-block wide" : "focus-block"}>
-      <h3>{title}</h3>
-      <p>{body}</p>
-    </section>
-  );
-}
-
-function FocusList({ title, items, wide = false, ordered = false }) {
-  const ListTag = ordered ? "ol" : "ul";
-
-  return (
-    <section className={wide ? "focus-block wide" : "focus-block"}>
-      <h3>{title}</h3>
-      <ListTag>
-        {items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ListTag>
-    </section>
-  );
-}
-
-function Research() {
-  return (
-    <section className="stage research-stage" id="research" aria-label="Research and publications">
-      <div className="chapter-label">03 / Research</div>
-      <div className="research-layout">
-        <div className="research-intro">
-          <h2>Research and publications</h2>
-          <p>
-            Papers, presentations, and research context.
-          </p>
-        </div>
-        <div className="publication-list">
-          {publications.map((paper) => (
-            <article className="publication" key={paper.title}>
-              <span>{paper.tag}</span>
-              <h3>{paper.title}</h3>
-              <p className="publication-authors">{paper.authors}</p>
-              <p>{paper.description}</p>
-              <div className="publication-meta">
-                <small>{paper.venue}</small>
-                <a href={paper.link} target="_blank" rel="noreferrer">
-                  Open paper
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-
-      <div className="research-moment">
-        <div>
-          <span>Activity highlight</span>
-          <h3>IHMPE Research & Impact Day 2025</h3>
-          <p>
-            A poster presentation connected to the malaria vaccination modeling work.
-          </p>
-        </div>
-        <div className="moment-gallery">
-          {researchMoments.map((moment) => (
-            <figure key={moment.image}>
-              <img src={moment.image} alt={moment.caption} loading="lazy" />
-              <figcaption>
-                <strong>{moment.caption}</strong>
-                <span>{moment.note}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-
-    </section>
-  );
-}
-
-function Ongoing() {
-  return (
-    <section className="stage ongoing-stage" id="ongoing" aria-label="Ongoing work">
-      <div className="chapter-label">04 / Ongoing</div>
-      <article className="ongoing-card">
-        <div>
-          <span>{ongoingWork.tag}</span>
-          <h2>{ongoingWork.title}</h2>
-          <p>{ongoingWork.description}</p>
-          <ul>
-            {ongoingWork.details.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <a href={ongoingWork.link} target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-        </div>
-        <span className="ongoing-media">
-          <img src={ongoingWork.image} alt="" loading="lazy" />
-        </span>
-      </article>
-    </section>
-  );
-}
-
-function Ending() {
-  return (
-    <section className="stage ending-stage" id="contact" aria-label="Contact">
-      <div className="ending-card">
-        <p className="chapter-label">05 / Contact</p>
-        <h2>Contact</h2>
-        <p>
-          For research, data science, machine learning, or applied AI work.
-        </p>
-        <div className="ending-links">
-          <a href={links.email}>Email</a>
-          <a href={links.resume} target="_blank" rel="noreferrer">
-            Resume
-          </a>
-          <a href={links.github} target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-          <a href={links.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
-        </div>
-      </div>
-    </section>
   );
 }
 

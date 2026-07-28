@@ -1,18 +1,17 @@
-# Ruochen Feng Personal Website
+# Ruochen Feng Portfolio
 
-A personal website for Ruochen Feng, built with React and Vite.
+A recruiter-focused portfolio for Ruochen Feng, built with React and Vite.
 
-The site presents selected work in applied ML, data science, research tooling,
-and AI systems, with short case notes, project links, research activity, and
-contact information.
+The site connects production-scale forecasting work, applied ML systems,
+biomedical research tools, publications, and education in a concise professional
+narrative. Selected projects include evidence-backed case notes, public artifacts,
+and explicit scope boundaries.
 
 ## Structure
 
 ```text
-/                      continuous narrative surface
-/research              publication and research activity section
-/publications          alias for the research section
-/projects/:slug        legacy deep links open the matching project focus view
+/                      portfolio, experience, research, and contact
+/projects/:slug        opens a selected project case study
 ```
 
 GitHub Pages fallback support is handled by copying `dist/index.html` to
@@ -20,15 +19,12 @@ GitHub Pages fallback support is handled by copying `dist/index.html` to
 
 ## Features
 
-- Scroll-based identity transition from full-screen name to compact navigation
-- Controlled project carousel with consistent 16:9 media containers
-- Immersive focus-mode case notes with consistent project media
-- Publication and research activity sections
-- Research activity photography and an ongoing-work highlight
-- Reversible project transitions using the browser View Transitions API when available
-- Minimal RF identity mark used for favicon and navigation
-- SEO and Open Graph metadata
-- Responsive narrative layout with accessible links and buttons
+- Recruiter-first summary with current role, education, and verified impact
+- Production experience timeline centered on Google Maps forecasting work
+- Three evidence-backed ML case studies with project-specific artifacts
+- Research, publications, education, and technical capabilities
+- Responsive layouts and accessible case-study dialogs
+- Structured metadata and a custom Open Graph preview
 
 ## Development
 
