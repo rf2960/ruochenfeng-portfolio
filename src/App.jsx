@@ -32,14 +32,9 @@ const experiences = [
     summary:
       "Weather-aware forecasting and monitoring for Google Maps Navigation Trips.",
     bullets: [
-      "Built a reusable data layer combining 6+ years of weather history with trip, session, and forecast data for 139 metros and 310K+ metro-day records.",
-      "Built versioned metro-level backcasting pipelines, 200+ weather and calendar features, data-quality checks, and monitoring artifacts.",
-      "Improved baseline forecast WAPE from 8.10% to 5.57% (31% relative) and developed a Gemini-based diagnostic tool that retrieves model artifacts and explains anomalies with evidence.",
-    ],
-    impact: [
-      ["139", "metros"],
-      ["310K+", "metro-day records"],
-      ["8.10% → 5.57%", "baseline WAPE"],
+      "Joined 6+ years of weather history with trip, session, and forecast data across 139 metros and 310K+ metro-day records.",
+      "Built versioned metro-level backcasts, 200+ weather and calendar features, quality checks, and monitoring artifacts.",
+      "Reduced baseline forecast WAPE from 8.10% to 5.57% and built a Gemini diagnostic tool for evidence-backed anomaly review.",
     ],
     tags: ["Forecasting", "Backcasting", "Model monitoring", "Gemini", "GCP"],
   },
@@ -383,15 +378,7 @@ function Experience() {
                 <li key={bullet}>{bullet}</li>
               ))}
             </ul>
-            <div className="google-impact" aria-label="Google Maps internship impact">
-              {google.impact.map(([value, label]) => (
-                <div key={label}>
-                  <strong>{value}</strong>
-                  <span>{label}</span>
-                </div>
-              ))}
-            </div>
-            <div className="tag-row tag-row-dark">
+            <div className="tag-row">
               {google.tags.map((tag) => (
                 <span key={tag}>{tag}</span>
               ))}
