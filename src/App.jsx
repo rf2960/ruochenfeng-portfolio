@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
 
 const links = {
-  resume: asset("Feng_Resume.pdf"),
+  resume: `${asset("Feng_Resume.pdf")}?v=20260816`,
   github: "https://github.com/rf2960",
   linkedin: "https://www.linkedin.com/in/ruochenfeng/",
   email: "mailto:rf2960@columbia.edu",
