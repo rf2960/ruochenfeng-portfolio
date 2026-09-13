@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Synthetic Spatial QA Demo - Ruochen Feng</title>
+  <meta name="description" content="A public-safe synthetic Canvas demonstration of spatial model-output review. No lab data or model output is included." />
+  <style>
+    :root { color-scheme: light; font-family: Inter, Arial, sans-serif; color: #122019; background: #edf2ef; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, input { font: inherit; }
+    a { color: inherit; }
+    header { border-bottom: 1px solid #cbd6d1; background: #f9fbfa; }
+    .bar, main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    .bar { min-height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .mark { font-weight: 800; text-decoration: none; }
+    .boundary { color: #466057; font-size: 13px; }
+    main { padding: 56px 0 72px; }
+    .eyebrow { margin: 0 0 12px; color: #2f6a52; font-size: 13px; font-weight: 800; text-transform: uppercase; }
+    h1 { max-width: 780px; margin: 0; font-family: Georgia, serif; font-size: clamp(42px, 7vw, 76px); font-weight: 500; line-height: .98; }
+    .lede { max-width: 760px; margin: 24px 0 38px; color: #52645d; font-size: 18px; line-height: 1.7; }
+    .tool { display: grid; grid-template-columns: 260px minmax(0, 1fr); border: 1px solid #bdcac4; background: #f9fbfa; }
+    .controls { padding: 24px; border-right: 1px solid #bdcac4; }
+    .controls h2 { margin: 0 0 24px; font-size: 17px; }
+    .control { display: grid; gap: 8px; margin-bottom: 24px; color: #465a51; font-size: 13px; font-weight: 700; }
+    .regions { display: grid; gap: 8px; }
+    .regions button { min-height: 42px; border: 1px solid #bdcac4; border-radius: 4px; background: white; color: #1b2c25; cursor: pointer; text-align: left; padding: 0 12px; }
+    .regions button[aria-pressed="true"] { border-color: #244f3e; background: #244f3e; color: white; }
+    .check { display: flex; align-items: center; gap: 9px; color: #1b2c25; font-size: 14px; }
+    .canvas-wrap { position: relative; min-height: 570px; padding: 22px; background: #e4ebe7; }
+    canvas { display: block; width: 100%; height: 526px; border: 1px solid #adbbb5; background: #f5f1ed; }
+    .legend { position: absolute; right: 38px; bottom: 38px; display: flex; gap: 16px; padding: 10px 12px; border: 1px solid #bdcac4; background: rgba(249,251,250,.93); color: #52645d; font-size: 12px; }
+    .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; vertical-align: -1px; }
+    .legend span:first-child::before { background: #6d927f; }
+    .legend span:last-child::before { background: #d45f46; }
+    .notes { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 30px; border-top: 1px solid #cbd6d1; }
+    .notes article { padding: 20px 24px 0 0; }
+    .notes h2 { margin: 0 0 8px; font-size: 15px; }
+    .notes p { margin: 0; color: #5b6b64; font-size: 14px; line-height: 1.6; }
+    @media (max-width: 760px) {
+      main { padding-top: 34px; }
+      .boundary { display: none; }
+      .tool { grid-template-columns: 1fr; }
+      .controls { border-right: 0; border-bottom: 1px solid #bdcac4; }
+      .canvas-wrap { min-height: 430px; padding: 10px; }
+      canvas { height: 410px; }
+      .notes { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="mark" href="/">RF / Portfolio</a>
+      <span class="boundary">Synthetic demonstration · No research data</span>
+    </div>
+  </header>
+  <main>
+    <p class="eyebrow">Public-safe technical demonstration</p>
+    <h1>Spatial model output should remain inspectable.</h1>
+    <p class="lede">This Canvas tool demonstrates a browser QA pattern for navigating regions and serialized boundaries. Every shape is generated in the browser; it contains no tissue image, sample identifier, lab metric, model weight, or research output.</p>
+
+    <section class="tool" aria-label="Synthetic spatial output viewer">
+      <aside class="controls">
+        <h2>Review controls</h2>
+        <div class="control">
+          <span>Region</span>
+          <div class="regions" id="regions"></div>
+        </div>
+        <label class="control" for="density">
+          <span>Illustrative object density</span>
+          <input id="density" type="range" min="35" max="120" value="72" />
+        </label>
+        <label class="check"><input id="boundaries" type="checkbox" checked /> Show boundaries</label>
+      </aside>
+      <div class="canvas-wrap">
+        <canvas id="viewer" width="1500" height="900" aria-label="Synthetic region with generated objects and boundaries"></canvas>
+        <div class="legend" aria-hidden="true"><span>Generated object</span><span>Selected object</span></div>
+      </div>
+    </section>
+
+    <section class="notes" aria-label="Architecture notes">
+      <article><h2>Serialized state</h2><p>Centroids and polygon boundaries are represented as compact JSON-shaped records for a lightweight viewer.</p></article>
+      <article><h2>Separation of concerns</h2><p>Heavy image processing can run elsewhere; the browser receives only the review artifact it needs.</p></article>
+      <article><h2>Publication boundary</h2><p>The interaction pattern is public. Research images, outputs, metrics, and implementation remain private pending publication.</p></article>
+    </section>
+  </main>
+  <script>
+    const canvas = document.getElementById("viewer");
+    const context = canvas.getContext("2d");
+    const density = document.getElementById("density");
+    const boundaries = document.getElementById("boundaries");
+    const regionNames = ["Region A", "Region B", "Region C"];
+    let regionIndex = 0;
+
+    function random(seed) {
+      let state = seed >>> 0;
+      return () => ((state = (state * 1664525 + 1013904223) >>> 0) / 4294967296);
+    }
+
+    function makeObjects(seed, count) {
+      const value = random(seed);
+      return Array.from({ length: count }, (_, index) => {
+        const x = 70 + value() * (canvas.width - 140);
+        const y = 70 + value() * (canvas.height - 140);
+        const radius = 12 + value() * 25;
+        const points = Array.from({ length: 10 }, (__, point) => {
+          const angle = (Math.PI * 2 * point) / 10;
+          const jitter = 0.78 + value() * 0.42;
+          return [x + Math.cos(angle) * radius * jitter, y + Math.sin(angle) * radius * jitter];
+        });
+        return { id: `synthetic-${seed}-${index}`, x, y, points };
+      });
+    }
+
+    function drawBackground() {
+      context.fillStyle = "#f5f1ed";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      const value = random(301 + regionIndex);
+      for (let i = 0; i < 44; i += 1) {
+        context.fillStyle = i % 3 ? "rgba(78, 118, 98, .055)" : "rgba(188, 126, 105, .06)";
+        context.beginPath();
+        context.ellipse(value() * canvas.width, value() * canvas.height, 80 + value() * 150, 35 + value() * 100, value() * Math.PI, 0, Math.PI * 2);
+        context.fill();
+      }
+    }
+
+    function render() {
+      drawBackground();
+      const objects = makeObjects(41 + regionIndex * 19, Number(density.value));
+      objects.forEach((object, index) => {
+        context.beginPath();
+        object.points.forEach(([x, y], point) => point ? context.lineTo(x, y) : context.moveTo(x, y));
+        context.closePath();
+        context.fillStyle = index === 7 ? "rgba(212, 95, 70, .22)" : "rgba(66, 113, 91, .18)";
+        context.fill();
+        if (boundaries.checked) {
+          context.strokeStyle = index === 7 ? "#d45f46" : "#477761";
+          context.lineWidth = index === 7 ? 5 : 2.5;
+          context.stroke();
+        }
+      });
+      context.fillStyle = "#20332a";
+      context.font = "700 30px Arial";
+      context.fillText(regionNames[regionIndex], 42, 54);
+      context.font = "22px Arial";
+      context.fillStyle = "#66766f";
+      context.fillText(`${objects.length} generated objects`, 42, 86);
+    }
+
+    const regionContainer = document.getElementById("regions");
+    regionNames.forEach((name, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = name;
+      button.setAttribute("aria-pressed", index === regionIndex ? "true" : "false");
+      button.addEventListener("click", () => {
+        regionIndex = index;
+        [...regionContainer.children].forEach((item, itemIndex) => item.setAttribute("aria-pressed", itemIndex === regionIndex ? "true" : "false"));
+        render();
+      });
+      regionContainer.appendChild(button);
+    });
+    density.addEventListener("input", render);
+    boundaries.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>

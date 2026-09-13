@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative histopathology research tooling architecture</title>
+  <desc id="desc">A synthetic diagram showing private image inputs flowing through validation, GPU model execution, structured artifacts, and browser quality assurance.</desc>
+  <rect width="1200" height="760" fill="#edf2ef"/>
+  <rect x="48" y="46" width="1104" height="668" rx="8" fill="#f9fbfa" stroke="#cbd6d1" stroke-width="2"/>
+  <text x="82" y="102" fill="#1b2c26" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1.5">ILLUSTRATIVE WORKFLOW</text>
+  <text x="82" y="145" fill="#10201a" font-family="Georgia, serif" font-size="38">Private research, public-safe architecture</text>
+  <text x="82" y="180" fill="#5a6963" font-family="Arial, sans-serif" font-size="17">No lab images, identifiers, model outputs, or unpublished results are shown.</text>
+
+  <g transform="translate(82 250)">
+    <rect width="218" height="250" rx="6" fill="#ffffff" stroke="#bac8c2" stroke-width="2"/>
+    <text x="22" y="38" fill="#345848" font-family="Arial, sans-serif" font-size="14" font-weight="700">01  INPUT BOUNDARY</text>
+    <rect x="22" y="66" width="174" height="104" rx="4" fill="#dfe8e4"/>
+    <g fill="#9ab0a6">
+      <circle cx="57" cy="96" r="13"/><circle cx="91" cy="117" r="18"/><circle cx="143" cy="92" r="16"/><circle cx="166" cy="135" r="12"/><circle cx="54" cy="145" r="17"/>
+    </g>
+    <text x="22" y="202" fill="#14231d" font-family="Arial, sans-serif" font-size="17" font-weight="700">Private image store</text>
+    <text x="22" y="228" fill="#607069" font-family="Arial, sans-serif" font-size="14">Access controlled</text>
+  </g>
+
+  <path d="M316 375h54" stroke="#749487" stroke-width="3"/><path d="m360 366 12 9-12 9" fill="none" stroke="#749487" stroke-width="3"/>
+
+  <g transform="translate(384 250)">
+    <rect width="218" height="250" rx="6" fill="#ffffff" stroke="#bac8c2" stroke-width="2"/>
+    <text x="22" y="38" fill="#345848" font-family="Arial, sans-serif" font-size="14" font-weight="700">02  DATA CONTRACT</text>
+    <g transform="translate(22 70)" fill="none" stroke="#749487" stroke-width="2">
+      <rect width="50" height="50" rx="3"/><rect x="62" width="50" height="50" rx="3"/><rect x="124" width="50" height="50" rx="3"/>
+      <path d="M8 78h158M8 98h126M8 118h148"/>
+    </g>
+    <text x="22" y="202" fill="#14231d" font-family="Arial, sans-serif" font-size="17" font-weight="700">Grouped validation</text>
+    <text x="22" y="228" fill="#607069" font-family="Arial, sans-serif" font-size="14">Frozen schemas and checks</text>
+  </g>
+
+  <path d="M618 375h54" stroke="#749487" stroke-width="3"/><path d="m662 366 12 9-12 9" fill="none" stroke="#749487" stroke-width="3"/>
+
+  <g transform="translate(686 250)">
+    <rect width="218" height="250" rx="6" fill="#17382c" stroke="#17382c" stroke-width="2"/>
+    <text x="22" y="38" fill="#b9d8ca" font-family="Arial, sans-serif" font-size="14" font-weight="700">03  MODEL RUNTIME</text>
+    <g transform="translate(48 70)" fill="none" stroke="#b9d8ca" stroke-width="3">
+      <rect width="120" height="82" rx="8"/>
+      <path d="M18 22h84M18 42h84M18 62h48M30 82v18M90 82v18M20 100h80"/>
+    </g>
+    <text x="22" y="202" fill="#ffffff" font-family="Arial, sans-serif" font-size="17" font-weight="700">GPU-backed execution</text>
+    <text x="22" y="228" fill="#c5d8d0" font-family="Arial, sans-serif" font-size="14">Batches, resume, persistence</text>
+  </g>
+
+  <path d="M920 375h54" stroke="#749487" stroke-width="3"/><path d="m964 366 12 9-12 9" fill="none" stroke="#749487" stroke-width="3"/>
+
+  <g transform="translate(988 250)">
+    <rect width="132" height="250" rx="6" fill="#ffffff" stroke="#bac8c2" stroke-width="2"/>
+    <text x="18" y="38" fill="#345848" font-family="Arial, sans-serif" font-size="14" font-weight="700">04  QA</text>
+    <rect x="18" y="66" width="96" height="82" rx="4" fill="#e8efec" stroke="#9bb1a7"/>
+    <g fill="none" stroke="#3c7560" stroke-width="2">
+      <circle cx="48" cy="97" r="12"/><circle cx="79" cy="111" r="15"/><circle cx="101" cy="87" r="8"/>
+    </g>
+    <text x="18" y="202" fill="#14231d" font-family="Arial, sans-serif" font-size="16" font-weight="700">Browser</text>
+    <text x="18" y="224" fill="#14231d" font-family="Arial, sans-serif" font-size="16" font-weight="700">inspection</text>
+  </g>
+
+  <line x1="82" y1="557" x2="1120" y2="557" stroke="#d9e1dd"/>
+  <text x="82" y="607" fill="#345848" font-family="Arial, sans-serif" font-size="14" font-weight="700">PUBLIC DEMO</text>
+  <text x="82" y="642" fill="#1b2c26" font-family="Arial, sans-serif" font-size="20">Synthetic geometry demonstrates the review interface. Research artifacts stay behind the lab boundary.</text>
+</svg>
