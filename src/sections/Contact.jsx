@@ -7,10 +7,11 @@ export function Contact() {
       <div className="section-frame contact-inner">
         <div>
           <p className="section-kicker">Contact</p>
-          <h2>Looking for the right problems to work on next.</h2>
+          <h2>Seeking 2027 full-time opportunities.</h2>
           <p>
-            Graduating from Columbia in December 2026 and available for full-time roles in 2027.
-            Based in the New York metro area.
+            Seeking 2027 full-time roles in Data Science, ML Systems, and Data-Intensive Software
+            Engineering. Graduating from Columbia in December 2026 and based in the New York metro
+            area.
           </p>
         </div>
         <div className="contact-links">

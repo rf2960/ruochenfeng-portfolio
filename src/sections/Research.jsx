@@ -11,17 +11,17 @@ export function Research() {
           index="03"
           kicker="Research"
           title="Research and publications."
-          description="Published work and current biomedical research, with unpublished material kept private until the lab authorizes release."
+          description="Published quantitative work and current biomedical systems research, presented at the level appropriate for an active lab project."
         />
 
         <div className="research-boundary" aria-label="Unpublished research availability">
           <p className="section-kicker">Reya Lab research</p>
-          <h3>Biomedical evidence systems and histopathology tooling</h3>
+          <h3>Biomedical evidence and image-analysis systems</h3>
           <p>
-            I have worked on literature triage, GPU-backed image modeling, nuclear segmentation,
-            and browser-based spatial QA. Research code, data, images, model outputs, weights, and
-            unpublished results are private pending publication. The portfolio uses synthetic
-            demos and independently licensed reference images where a visual example is useful.
+            My current work covers literature review systems, GPU-backed H&E modeling, nuclear
+            segmentation, and browser-based spatial inspection. The case study shows system design
+            through licensed reference material and synthetic QA artifacts; study data and
+            unpublished findings remain with the lab.
           </p>
         </div>
 

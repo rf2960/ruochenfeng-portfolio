@@ -9,21 +9,36 @@ export function ResumePage() {
       <main className="resume-page section-frame">
         <header>
           <p className="section-kicker">Resume</p>
-          <h1>Data Science and Applied ML.</h1>
+          <h1>Data Science, Applied ML, and Data-Intensive Engineering.</h1>
           <p>
-            One resume, centered on statistical modeling, evaluation, data systems, and applied
-            machine learning.
+            Two focused versions of the same background, organized for different recruiter screens.
+            Both center on reliable systems, measurable evaluation, and defensible technical work.
           </p>
         </header>
         <section className="resume-options" aria-label="Resume downloads">
           <article>
             <div>
-              <span>Primary</span>
-              <h2>Ruochen Feng</h2>
+              <span>Data Science / Applied ML</span>
+              <h2>Modeling, evaluation, and data systems</h2>
               <p>Forecasting, experimentation, model evaluation, data engineering, and applied ML.</p>
             </div>
             <a className="button primary" href={links.resumes.dataScience} target="_blank" rel="noopener noreferrer">
-              Open PDF
+              Open DS resume
+            </a>
+          </article>
+          <article>
+            <div>
+              <span>Software Engineering / ML Systems</span>
+              <h2>Backend, pipelines, and research software</h2>
+              <p>Data-intensive services, ML workflows, backend engineering, and system reliability.</p>
+            </div>
+            <a
+              className="button secondary"
+              href={links.resumes.softwareEngineering}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open SWE resume
             </a>
           </article>
         </section>

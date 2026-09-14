@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Synthetic spatial segmentation review interface</title>
+  <desc id="desc">Illustrative browser interface with generated cell-like shapes and polygon boundaries. No study data is shown.</desc>
+  <rect width="1200" height="760" fill="#f4f7f5"/>
+  <rect x="48" y="44" width="1104" height="672" rx="8" fill="#ffffff" stroke="#aebdb6" stroke-width="2"/>
+  <rect x="48" y="44" width="1104" height="62" rx="8" fill="#17372d"/>
+  <circle cx="82" cy="75" r="7" fill="#d9644a"/>
+  <circle cx="106" cy="75" r="7" fill="#e2b84d"/>
+  <circle cx="130" cy="75" r="7" fill="#55a877"/>
+  <text x="174" y="82" fill="#ffffff" font-family="Arial, sans-serif" font-size="20" font-weight="700">Spatial QA review</text>
+  <rect x="48" y="106" width="250" height="610" fill="#edf2ef"/>
+  <text x="78" y="156" fill="#18392e" font-family="Arial, sans-serif" font-size="14" font-weight="700">REVIEW REGION</text>
+  <rect x="78" y="178" width="190" height="46" rx="4" fill="#18392e"/>
+  <text x="98" y="207" fill="#ffffff" font-family="Arial, sans-serif" font-size="16">Region A</text>
+  <rect x="78" y="236" width="190" height="46" rx="4" fill="#ffffff" stroke="#b5c2bc"/>
+  <text x="98" y="265" fill="#304a40" font-family="Arial, sans-serif" font-size="16">Region B</text>
+  <rect x="78" y="294" width="190" height="46" rx="4" fill="#ffffff" stroke="#b5c2bc"/>
+  <text x="98" y="323" fill="#304a40" font-family="Arial, sans-serif" font-size="16">Region C</text>
+  <text x="78" y="398" fill="#18392e" font-family="Arial, sans-serif" font-size="14" font-weight="700">BOUNDARY REVIEW</text>
+  <line x1="78" y1="438" x2="268" y2="438" stroke="#a8b8b0" stroke-width="6"/>
+  <circle cx="211" cy="438" r="11" fill="#d9644a"/>
+  <rect x="78" y="478" width="22" height="22" rx="3" fill="#18392e"/>
+  <path d="M84 489l5 5 8-11" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <text x="114" y="495" fill="#304a40" font-family="Arial, sans-serif" font-size="15">Show boundaries</text>
+  <rect x="330" y="138" width="790" height="530" rx="5" fill="#f4e9eb" stroke="#c4b5b9"/>
+  <g fill="#d9a4ad" opacity=".72">
+    <ellipse cx="444" cy="250" rx="54" ry="35" transform="rotate(18 444 250)"/>
+    <ellipse cx="558" cy="216" rx="42" ry="64" transform="rotate(-29 558 216)"/>
+    <ellipse cx="686" cy="278" rx="64" ry="40" transform="rotate(11 686 278)"/>
+    <ellipse cx="820" cy="219" rx="51" ry="34" transform="rotate(-18 820 219)"/>
+    <ellipse cx="962" cy="286" rx="58" ry="43" transform="rotate(32 962 286)"/>
+    <ellipse cx="489" cy="414" rx="63" ry="42" transform="rotate(-12 489 414)"/>
+    <ellipse cx="632" cy="454" rx="46" ry="66" transform="rotate(28 632 454)"/>
+    <ellipse cx="787" cy="408" rx="65" ry="39" transform="rotate(-23 787 408)"/>
+    <ellipse cx="934" cy="472" rx="48" ry="62" transform="rotate(8 934 472)"/>
+    <ellipse cx="554" cy="580" rx="67" ry="38" transform="rotate(-8 554 580)"/>
+    <ellipse cx="745" cy="565" rx="52" ry="45" transform="rotate(27 745 565)"/>
+    <ellipse cx="887" cy="591" rx="64" ry="35" transform="rotate(-15 887 591)"/>
+  </g>
+  <g fill="#6f456b" opacity=".82">
+    <ellipse cx="446" cy="251" rx="17" ry="11"/>
+    <ellipse cx="560" cy="217" rx="13" ry="19"/>
+    <ellipse cx="687" cy="279" rx="19" ry="12"/>
+    <ellipse cx="820" cy="219" rx="16" ry="10"/>
+    <ellipse cx="963" cy="287" rx="17" ry="13"/>
+    <ellipse cx="490" cy="414" rx="20" ry="12"/>
+    <ellipse cx="633" cy="453" rx="13" ry="20"/>
+    <ellipse cx="788" cy="408" rx="20" ry="12"/>
+    <ellipse cx="935" cy="471" rx="14" ry="19"/>
+    <ellipse cx="555" cy="580" rx="21" ry="11"/>
+    <ellipse cx="746" cy="565" rx="15" ry="14"/>
+    <ellipse cx="887" cy="590" rx="20" ry="11"/>
+  </g>
+  <g fill="none" stroke="#2d7a60" stroke-width="5">
+    <path d="M385 243c15-43 80-55 116-18 34 35 6 83-42 88-48 5-91-28-74-70z"/>
+    <path d="M523 161c39-30 94 3 91 57-3 55-54 94-91 54-37-40-39-81 0-111z"/>
+    <path d="M618 267c20-53 101-63 136-19 35 44-9 92-68 91-59-1-88-28-68-72z"/>
+    <path d="M757 201c24-43 91-47 121-8 31 40-14 85-65 78-50-7-80-26-56-70z"/>
+    <path d="M901 266c30-44 105-37 124 10 19 48-32 89-83 70-51-20-71-36-41-80z"/>
+    <path d="M423 391c31-42 101-41 128 4 28 46-23 91-77 80-53-11-82-42-51-84z"/>
+    <path d="M587 391c45-35 99 10 92 70-8 60-61 84-96 42-35-42-41-77 4-112z"/>
+    <path d="M719 389c15-53 89-71 132-31 43 40 9 89-48 101-57 12-98-16-84-70z"/>
+    <path d="M878 408c45-35 102 10 104 68 2 58-50 91-90 54-40-37-59-87-14-122z"/>
+    <path d="M518 548c30-44 105-45 137-5 33 40-17 82-73 88-56 6-95-38-64-83z"/>
+    <path d="M684 524c33-43 100-33 117 17 18 50-33 88-80 69-48-19-70-42-37-86z"/>
+  </g>
+  <rect x="890" y="620" width="198" height="28" rx="4" fill="#ffffff" stroke="#b5c2bc"/>
+  <circle cx="910" cy="634" r="6" fill="#2d7a60"/>
+  <text x="924" y="639" fill="#304a40" font-family="Arial, sans-serif" font-size="13">Synthetic boundary</text>
+</svg>

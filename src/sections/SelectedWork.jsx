@@ -1,4 +1,3 @@
-import { ProjectLinks } from "../components/ProjectDialog";
 import { SectionHeading } from "../components/SectionHeading";
 import { projects } from "../data/projects";
 
@@ -10,8 +9,8 @@ export function SelectedWork({ openProject }) {
         <SectionHeading
           index="02"
           kicker="Selected work"
-          title="Selected systems and analyses."
-          description="Four projects that show how I work: retrieve evidence, test assumptions, preserve provenance, and build interfaces people can inspect."
+          title="Systems built for evidence, evaluation, and review."
+          description="Four projects spanning applied LLMs, information retrieval, computer vision research, and cohort-aware analysis."
         />
         <div className="project-list">
           {projects.map((project, index) => (
@@ -64,9 +63,8 @@ function ProjectRow({ index, project, onOpen }) {
         </div>
         <div className="project-actions">
           <button className="button primary" type="button" onClick={onOpen}>
-            Case details
+            View case study
           </button>
-          <ProjectLinks project={project} />
         </div>
       </div>
     </article>

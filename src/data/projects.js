@@ -74,12 +74,15 @@ export const projects = [
   {
     slug: "histopathology-research-tooling",
     label: "Private research tooling",
-    title: "Histopathology ML and Spatial QA",
+    title: "Histopathology Research Tooling",
     deck:
-      "GPU-backed image-modeling workflows and browser-based inspection tools for unpublished biomedical research.",
+      "A GPU-backed H&E modeling pipeline and a browser-based spatial QA viewer for active biomedical research.",
+    metaDescription:
+      "Public-safe case studies of a GPU-backed pancreatic H&E modeling pipeline and a browser-based StarDist spatial QA viewer.",
     image: asset("case-assets/public-safe/cc0-pancreatic-histopathology.jpg"),
     imageAlt: "Public CC0 pancreatic H&E reference micrograph, not Reya Lab research data",
-    imageCredit: "Public CC0 pancreatic H&E reference image; not study data",
+    imageCredit:
+      "Public-safe representative visual; no study data, sample identifiers, or unpublished results shown. CC0 reference image.",
     imageCreditUrl:
       "https://commons.wikimedia.org/wiki/File:Histopathology_of_pancreatic_well-differentiated_neuroendocrine_tumor_with_vesicular_and_salt-and-pepper_chromatin.jpg",
     artifact: asset("synthetic-spatial-qa.html"),
@@ -93,17 +96,47 @@ export const projects = [
     problem:
       "Large pathology images create two engineering problems at once: experiments must run reliably for long periods, and spatial model output must remain inspectable rather than disappearing into aggregate tables.",
     built:
-      "For unpublished research, I developed GPU-batched image-processing workflows with resumable slide-level execution and persisted artifacts, plus a browser QA interface for inspecting spatial output. The public demo uses generated regions and boundaries; the micrograph shown here is an external CC0 reference image, not study data or model output.",
+      "I developed two related systems: a CUDA-backed PyTorch workflow for slide-aware H&E modeling, and a lightweight browser viewer for inspecting serialized StarDist boundaries. The public materials preserve the engineering ideas without exposing study data or unpublished results.",
     decisions: [
       "Designed evaluation around held-out source groups to reduce leakage from correlated image tiles.",
       "Separated heavy image processing from a lightweight serialized review artifact.",
-      "Withheld real images, identifiers, model outputs, metrics, code, and weights from the public portfolio.",
+      "Kept the browser artifact independent from heavy image processing so review did not require the training environment.",
     ],
     evaluation:
       "Unpublished research results are intentionally not reported here. The linked demo uses generated shapes and synthetic boundaries only.",
     availability:
-      "Research code and data are private pending publication. The linked QA demo is synthetic, and the displayed micrograph is an independently published CC0 reference image.",
-    gallery: [asset("case-assets/public-safe/histopathology-architecture.svg")],
+      "Research code, study data, model weights, and unpublished results remain private pending publication. The linked QA demo is synthetic, and the displayed micrograph is an independently published CC0 reference image.",
+    subcases: [
+      {
+        title: "Pancreas H&E Modeling Pipeline",
+        image: asset("case-assets/public-safe/histopathology-architecture.svg"),
+        imageAlt: "Public-safe architecture diagram for the pancreatic H&E modeling workflow",
+        caption:
+          "Public-safe representative visual; no study data, sample identifiers, or unpublished results shown.",
+        summary:
+          "A slide-aware PyTorch workflow built for long-running experiments on correlated pathology tiles.",
+        points: [
+          "Validated tile manifests and preserved source-slide grouping before training.",
+          "Used CUDA batching, multi-worker data loading, persisted checkpoints, and resumable fold execution.",
+          "Recorded configurations, split logic, evaluation caveats, and output provenance in model-card-style documentation.",
+        ],
+      },
+      {
+        title: "StarDist Spatial QA Viewer",
+        image: asset("case-assets/public-safe/synthetic-spatial-overlay.svg"),
+        imageAlt: "Synthetic nuclear segmentation boundaries in a browser review interface",
+        caption:
+          "Public-safe representative visual; no study data, sample identifiers, or unpublished results shown.",
+        summary:
+          "A browser inspection layer for reviewing large-image segmentation output without reopening the compute pipeline.",
+        points: [
+          "Serialized centroids, polygon boundaries, and patch-level summaries into lightweight review artifacts.",
+          "Rendered Canvas overlays with region selection, threshold inspection, and boundary visibility controls.",
+          "Separated automated segmentation from human review so questionable regions remained easy to inspect.",
+        ],
+      },
+    ],
+    gallery: [],
   },
   {
     slug: "venture-outcomes",

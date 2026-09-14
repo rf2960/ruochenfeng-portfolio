@@ -7,6 +7,7 @@ export const links = {
   email: "mailto:rf2960@columbia.edu",
   resumes: {
     dataScience: `${asset("Feng_Resume_DS.pdf")}?v=20260913`,
+    softwareEngineering: `${asset("Feng_Resume_SWE.pdf")}?v=20260913`,
   },
 };
 
@@ -20,7 +21,7 @@ export const navItems = [
 export const profileFacts = [
   ["Experience", "Google Maps · Data Scientist Intern · Summer 2026"],
   ["Education", "Columbia M.S. Data Science · Dec 2026"],
-  ["Focus", "Reliable data, ML, and AI systems"],
+  ["Focus", "Data science · ML systems · data-intensive engineering"],
 ];
 
 export const capabilities = [

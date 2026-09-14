@@ -9,7 +9,7 @@ export function Hero() {
         <div className="hero-content">
           <p className="eyebrow">
             <span className="status-dot" aria-hidden="true" />
-            Former Google Maps Data Scientist Intern
+            Data Science · ML Systems · Data-Intensive Engineering
           </p>
           <h1 id="hero-title">
             Ruochen
@@ -17,13 +17,12 @@ export function Hero() {
             Feng
           </h1>
           <p className="hero-lede">
-            I work across data science and engineering, with a focus on forecasting, applied
-            machine learning, and the software around models.
+            I turn models, evaluation, and data pipelines into systems that people can inspect,
+            trust, and use.
           </p>
           <p className="hero-context">
-            At Google Maps, I built weather-aware demand models and automated diagnostics. At
-            Columbia, I develop biomedical evidence and image-analysis tools. M.S. Data Science,
-            Dec 2026.
+            My work spans forecasting at Google Maps, retrieval-grounded biomedical evidence,
+            and GPU-backed research software at Columbia. M.S. Data Science, Dec 2026.
           </p>
           <div className="hero-actions" aria-label="Primary links">
             <a className="button primary" href="#work">

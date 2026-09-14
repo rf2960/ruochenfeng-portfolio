@@ -17,7 +17,14 @@ export function ProjectDialog({ project, onClose }) {
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     const previouslyFocused = document.activeElement;
+    const siteContent = document.getElementById("site-content");
+    const previousInert = siteContent?.inert;
+    const previousAriaHidden = siteContent?.getAttribute("aria-hidden");
     document.body.style.overflow = "hidden";
+    if (siteContent) {
+      siteContent.inert = true;
+      siteContent.setAttribute("aria-hidden", "true");
+    }
     closeRef.current?.focus();
 
     const onKeyDown = (event) => {
@@ -44,6 +51,11 @@ export function ProjectDialog({ project, onClose }) {
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
+      if (siteContent) {
+        siteContent.inert = previousInert;
+        if (previousAriaHidden === null) siteContent.removeAttribute("aria-hidden");
+        else siteContent.setAttribute("aria-hidden", previousAriaHidden);
+      }
       window.removeEventListener("keydown", onKeyDown);
       previouslyFocused?.focus?.();
     };
@@ -124,6 +136,34 @@ export function ProjectDialog({ project, onClose }) {
             <p>{project.availability}</p>
           </section>
         </div>
+        {project.subcases?.length ? (
+          <section className="case-subcases" aria-label={`${project.title} research workflows`}>
+            <div className="case-subcases-heading">
+              <p className="section-kicker">Two research workflows</p>
+              <h3>Different systems, one emphasis on inspectable results.</h3>
+            </div>
+            {project.subcases.map((subcase, index) => (
+              <article className="case-subcase" key={subcase.title}>
+                <figure>
+                  <img src={subcase.image} alt={subcase.imageAlt} loading="lazy" />
+                  <figcaption>{subcase.caption}</figcaption>
+                </figure>
+                <div>
+                  <p className="section-kicker">
+                    Workflow {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h4>{subcase.title}</h4>
+                  <p>{subcase.summary}</p>
+                  <ul>
+                    {subcase.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </section>
+        ) : null}
         {project.gallery.length ? (
           <div className="case-gallery">
             {project.gallery.map((image, index) => (

@@ -1,11 +1,20 @@
-import { useState } from "react";
-import { links, navItems } from "../data/profile";
+import { useEffect, useState } from "react";
+import { navItems } from "../data/profile";
 
 
 export function SiteHeader({ activeSection, compact = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
 
   return (
     <header className="site-header">
@@ -20,6 +29,7 @@ export function SiteHeader({ activeSection, compact = false }) {
             type="button"
             aria-expanded={menuOpen}
             aria-controls="primary-navigation"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             onClick={() => setMenuOpen((value) => !value)}
           >
             <span aria-hidden="true">{menuOpen ? "Close" : "Menu"}</span>
@@ -45,12 +55,10 @@ export function SiteHeader({ activeSection, compact = false }) {
       )}
       <a
         className="header-resume"
-        href={compact ? links.resumes.dataScience : "/resume"}
+        href={compact ? "/#contact" : "/resume"}
         onClick={closeMenu}
-        target={compact ? "_blank" : undefined}
-        rel={compact ? "noopener noreferrer" : undefined}
       >
-        {compact ? "Open PDF" : "Resume"}
+        {compact ? "Contact" : "Resume"}
       </a>
     </header>
   );

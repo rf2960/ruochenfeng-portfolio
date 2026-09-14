@@ -26,7 +26,7 @@
     .control { display: grid; gap: 8px; margin-bottom: 24px; color: #465a51; font-size: 13px; font-weight: 700; }
     .regions { display: grid; gap: 8px; }
     .regions button { min-height: 42px; border: 1px solid #bdcac4; border-radius: 4px; background: white; color: #1b2c25; cursor: pointer; text-align: left; padding: 0 12px; }
-    .regions button[aria-pressed="true"] { border-color: #244f3e; background: #244f3e; color: white; }
+    .regions button[aria-selected="true"] { border-color: #244f3e; background: #244f3e; color: white; }
     .check { display: flex; align-items: center; gap: 9px; color: #1b2c25; font-size: 14px; }
     .canvas-wrap { position: relative; min-height: 570px; padding: 22px; background: #e4ebe7; }
     canvas { display: block; width: 100%; height: 526px; border: 1px solid #adbbb5; background: #f5f1ed; }
@@ -66,7 +66,7 @@
         <h2>Review controls</h2>
         <div class="control">
           <span>Region</span>
-          <div class="regions" id="regions"></div>
+          <div class="regions" id="regions" role="tablist" aria-label="Synthetic review region"></div>
         </div>
         <label class="control" for="density">
           <span>Illustrative object density</span>
@@ -74,7 +74,7 @@
         </label>
         <label class="check"><input id="boundaries" type="checkbox" checked /> Show boundaries</label>
       </aside>
-      <div class="canvas-wrap">
+      <div class="canvas-wrap" id="viewer-panel" role="tabpanel" aria-label="Selected synthetic region">
         <canvas id="viewer" width="1500" height="900" aria-label="Synthetic region with generated objects and boundaries"></canvas>
         <div class="legend" aria-hidden="true"><span>Generated object</span><span>Selected object</span></div>
       </div>
@@ -154,11 +154,26 @@
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = name;
-      button.setAttribute("aria-pressed", index === regionIndex ? "true" : "false");
+      button.id = `region-tab-${index}`;
+      button.setAttribute("role", "tab");
+      button.setAttribute("aria-controls", "viewer-panel");
+      button.setAttribute("aria-selected", index === regionIndex ? "true" : "false");
+      button.tabIndex = index === regionIndex ? 0 : -1;
       button.addEventListener("click", () => {
         regionIndex = index;
-        [...regionContainer.children].forEach((item, itemIndex) => item.setAttribute("aria-pressed", itemIndex === regionIndex ? "true" : "false"));
+        [...regionContainer.children].forEach((item, itemIndex) => {
+          item.setAttribute("aria-selected", itemIndex === regionIndex ? "true" : "false");
+          item.tabIndex = itemIndex === regionIndex ? 0 : -1;
+        });
         render();
+      });
+      button.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        event.preventDefault();
+        const offset = event.key === "ArrowRight" ? 1 : -1;
+        const nextIndex = (index + offset + regionNames.length) % regionNames.length;
+        regionContainer.children[nextIndex].click();
+        regionContainer.children[nextIndex].focus();
       });
       regionContainer.appendChild(button);
     });

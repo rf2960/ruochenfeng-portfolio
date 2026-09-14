@@ -3,23 +3,25 @@ import { ProjectDialog } from "./components/ProjectDialog";
 import { SiteHeader } from "./components/SiteHeader";
 import { navItems } from "./data/profile";
 import { projects } from "./data/projects";
+import { siteMeta, staticRoutes } from "./data/siteMeta";
 import { HomePage } from "./pages/HomePage";
 import { ResumePage } from "./pages/ResumePage";
 
 
-const defaultTitle = "Ruochen Feng - Data Science and ML Systems";
-const defaultDescription =
-  "Ruochen Feng is a data scientist and engineer working on forecasting, machine-learning systems, evidence retrieval, and research tooling.";
+function setMeta(project = null, routePath = "/") {
+  const route = staticRoutes.find((item) => item.path === routePath) || staticRoutes[0];
+  const title = project ? `${project.title} - Ruochen Feng` : route.title;
+  const description = project?.metaDescription || project?.deck || route.description;
+  const canonicalUrl = new URL(routePath, siteMeta.url).href;
 
-function setMeta(project) {
-  const description = document.querySelector('meta[name="description"]');
-  if (project) {
-    document.title = `${project.title} - Ruochen Feng`;
-    description?.setAttribute("content", project.deck);
-  } else {
-    document.title = defaultTitle;
-    description?.setAttribute("content", defaultDescription);
-  }
+  document.title = title;
+  document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+  document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonicalUrl);
+  document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
+  document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
+  document.querySelector('meta[property="og:url"]')?.setAttribute("content", canonicalUrl);
+  document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", title);
+  document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", description);
 }
 
 function App() {
@@ -29,7 +31,7 @@ function App() {
 
   useEffect(() => {
     if (isResumePage) {
-      document.title = "Resume - Ruochen Feng";
+      setMeta(null, "/resume/");
       return undefined;
     }
 
@@ -58,7 +60,7 @@ function App() {
       const slug = window.location.pathname.match(/^\/projects\/([^/]+)\/?$/)?.[1];
       const project = projects.find((item) => item.slug === slug) || null;
       setActiveProject(project);
-      setMeta(project);
+      setMeta(project, project ? `/projects/${project.slug}/` : "/");
     };
 
     openFromPath();
@@ -68,22 +70,32 @@ function App() {
 
   const openProject = useCallback((project) => {
     setActiveProject(project);
-    setMeta(project);
-    window.history.pushState({ project: project.slug }, "", `/projects/${project.slug}`);
+    setMeta(project, `/projects/${project.slug}/`);
+    window.history.pushState(
+      { project: project.slug, fromPortfolio: true },
+      "",
+      `/projects/${project.slug}/`,
+    );
   }, []);
 
   const closeProject = useCallback(() => {
+    if (window.history.state?.fromPortfolio) {
+      window.history.back();
+      return;
+    }
     setActiveProject(null);
-    setMeta(null);
-    window.history.pushState({}, "", "/");
+    setMeta(null, "/");
+    window.history.replaceState({}, "", "/");
   }, []);
 
   if (isResumePage) return <ResumePage />;
 
   return (
     <div className="site-shell">
-      <SiteHeader activeSection={activeSection} />
-      <HomePage openProject={openProject} />
+      <div id="site-content">
+        <SiteHeader activeSection={activeSection} />
+        <HomePage openProject={openProject} />
+      </div>
       {activeProject ? <ProjectDialog project={activeProject} onClose={closeProject} /> : null}
     </div>
   );
