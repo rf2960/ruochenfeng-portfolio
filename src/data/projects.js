@@ -2,6 +2,80 @@ import { asset } from "../utils/asset";
 
 export const projects = [
   {
+    slug: "rentguard-ai",
+    label: "Evidence-grounded agent · Team project",
+    title: "RentGuard AI",
+    deck:
+      "A pre-signing lease review that separates confirmed costs, possible charges, and questions a renter still needs answered.",
+    image: asset("case-assets/rentguard/lease-review-flow.svg"),
+    imageAlt: "Illustration of a lease moving through cited extraction, exact cost calculation, agent review, and a report with explicit unknowns",
+    repo: "https://github.com/yc4745-jpg/rentguard-ai",
+    repoLabel: "Team repository",
+    artifact: "https://rentguard-ai-1053619589756.us-east1.run.app/",
+    artifactLabel: "Try RentGuard",
+    secondaryLink: "https://github.com/yc4745-jpg/rentguard-ai/pulls?q=is%3Apr+author%3Arf2960+is%3Amerged",
+    secondaryLinkLabel: "My merged PRs",
+    metrics: [
+      ["12 / 12", "offline eval cases"],
+      ["PDF + TXT", "cited parsing"],
+      ["Decimal", "cost arithmetic"],
+    ],
+    tags: ["Python", "Streamlit", "Gemini", "Semantic RAG", "Cloud Run"],
+    problem:
+      "A renter can see the advertised monthly rent while missing a fee, a conditional penalty, or an attachment that changes the real decision. A fluent summary alone does not show which claims come from the lease.",
+    built:
+      "Our three-person team built a lease-review agent that extracts cited terms, calculates supported costs in code, checks optional NYC building records, investigates concerns, and subjects its findings to a Critic and publication guardrails. The report keeps unresolved amounts visible instead of silently treating them as zero.",
+    team:
+      "I owned PDF/TXT parsing, Decimal cost utilities, sample inputs, and document/cost checks. I also tested a real lease and merged follow-up fixes for partial reviews, conditional charges, and utility checkbox handling. Andrew led architecture, integration, evaluation, UI, and deployment; Wenyu built building-data, Investigator, Critic, and guardrail modules.",
+    decisions: [
+      "Kept monetary arithmetic and fee applicability in deterministic code, so a contingent charge cannot quietly inflate a required total.",
+      "Retained page-level evidence and explicit Unknown values when a lease omits an amount or a document cannot be fully read.",
+      "Used bounded model calls and a disclosed partial-result path when a long lease exceeds a review stage's time budget.",
+    ],
+    evaluation:
+      "The recorded offline suite passed 12 of 12 cases, and a separate live lease review exposed fee-classification issues that were fixed and retested. Those checks demonstrate particular behaviors; they do not measure legal accuracy across leases or establish that every extracted clause is correct.",
+    availability:
+      "The public team repository is the canonical source and the Cloud Run demo is available. Built-in sample reports are synthetic. Real lease uploads should remain private, and the report is a review aid rather than legal advice.",
+    gallery: [],
+  },
+  {
+    slug: "commonground-nyc",
+    label: "Multi-agent decision support · Team project",
+    title: "CommonGround NYC",
+    deck:
+      "A meetup agent that exposes who bears the commute burden, then researches cafes against each person's actual constraints.",
+    image: asset("case-assets/commonground/research-evidence-synthetic.png"),
+    imageAlt: "Synthetic CommonGround research example showing a cafe evidence card and an explicit missing opening-hours conclusion",
+    repo: "https://github.com/rf2960/commonground-nyc-research",
+    repoLabel: "Project 2 code",
+    artifact: "https://commonground-nyc-research-1053619589756.us-east1.run.app/",
+    artifactLabel: "Try research agent",
+    secondaryLink: "https://github.com/rf2960/commonground-nyc",
+    secondaryLinkLabel: "Project 1 code",
+    metrics: [
+      ["7", "tools in Project 1"],
+      ["5", "agent instances in Project 2"],
+      ["50 / 50", "fixed-data contract cases"],
+    ],
+    tags: ["Python", "Multi-agent", "Google Routes", "Google Places", "Evaluation"],
+    problem:
+      "A geographic midpoint can ask one friend to travel much longer than everyone else. Even a fair area is not useful if its cafes fail individual commute limits, price or rating constraints, or opening-hours evidence.",
+    built:
+      "In Project 1 our team compared fairness, total travel time, and cafe quality with seven transparent tools. Project 2 extended that system with a Lead, three parallel Researchers, and a Writer. A bounded second round can expand the search or check an exact cafe route, while the final answer cites provider evidence and reports missing facts.",
+    team:
+      "I built the Project 1 fairness objective and helped integrate the decision UI and deployment. For Project 2 I owned Lead/Writer orchestration, the parallel runner, MTA-backed expansion, and integration and evaluation work. Andrew owned transit and exact-route research; Wenyu owned cafe research, opening evidence, and the evidence UI.",
+    decisions: [
+      "Showed per-person commute times beside each objective so the group can see whose time a recommendation uses.",
+      "Kept hard feasibility checks in code and limited the research loop to one justified follow-up.",
+      "Treated missing opening hours or route evidence as a gap, never as proof that a cafe meets the request.",
+    ],
+    evaluation:
+      "The 50 provenance-recorded fixed-data contract cases passed, and public Cloud Run smoke runs exercised real Places and Routes calls. The screenshot is a synthetic missing-evidence example. Live availability and travel estimates can change, so the fixed-data score is not a field accuracy rate.",
+    availability:
+      "Both course-stage repositories and their public demos are available. The case study links to the Project 2 service and to each stage's code; live provider results depend on current data and service availability.",
+    gallery: [],
+  },
+  {
     slug: "pubmind-biomedical-evidence",
     label: "Biomedical NLP",
     title: "PubMind Biomedical Evidence",
