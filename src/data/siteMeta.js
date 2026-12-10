@@ -19,6 +19,18 @@ export const staticRoutes = [
       "Ruochen Feng's resumes for data science, applied ML, ML systems, and data-intensive software engineering roles.",
   },
   {
+    path: "/projects/rentguard-ai/",
+    title: "RentGuard AI - Ruochen Feng",
+    description:
+      "A team-built, evidence-grounded lease review agent with cited extraction, exact cost calculations, and explicit unknowns.",
+  },
+  {
+    path: "/projects/commonground-nyc/",
+    title: "CommonGround NYC - Ruochen Feng",
+    description:
+      "A two-stage team project that compares commute fairness and researches feasible NYC cafes with cited, bounded agents.",
+  },
+  {
     path: "/projects/pubmind-biomedical-evidence/",
     title: "PubMind Biomedical Evidence - Ruochen Feng",
     description:

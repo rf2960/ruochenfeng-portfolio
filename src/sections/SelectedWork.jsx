@@ -10,7 +10,7 @@ export function SelectedWork({ openProject }) {
           index="02"
           kicker="Selected work"
           title="Systems built for evidence, evaluation, and review."
-          description="Four projects spanning applied LLMs, information retrieval, computer vision research, and cohort-aware analysis."
+          description="Six projects spanning agent systems, evidence retrieval, computer vision research, and cohort-aware analysis."
         />
         <div className="project-list">
           {projects.map((project, index) => (

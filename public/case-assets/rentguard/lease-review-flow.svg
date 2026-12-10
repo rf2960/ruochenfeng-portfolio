@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">RentGuard lease review flow</title>
+  <desc id="desc">A lease moves through evidence extraction, exact cost calculation, agent review, and a report that separates known costs from unanswered questions.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#f3f7f2"/>
+      <stop offset="1" stop-color="#e6efeb"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#173e34" flood-opacity=".12"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" rx="26" fill="url(#background)"/>
+  <path d="M0 585C160 520 285 600 450 560S755 445 980 525 1160 565 1200 540V750H0Z" fill="#dce9e2" opacity=".7"/>
+  <text x="64" y="82" fill="#285846" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="3">RENTGUARD AI</text>
+  <text x="64" y="133" fill="#19382f" font-family="Georgia,serif" font-size="42" font-weight="700">Know the cost before signing.</text>
+  <text x="66" y="170" fill="#5c7369" font-family="Inter,Arial,sans-serif" font-size="20">A source-backed review with explicit unknowns.</text>
+
+  <g filter="url(#shadow)">
+    <rect x="64" y="240" width="260" height="340" rx="18" fill="#fffdf8"/>
+    <rect x="87" y="267" width="214" height="285" rx="12" fill="#fbfaf5" stroke="#c9d7ce" stroke-width="2"/>
+    <path d="M122 326h148M122 353h113M122 391h148M122 418h130M122 456h148M122 483h100" stroke="#9bb3a4" stroke-width="10" stroke-linecap="round"/>
+    <rect x="123" y="516" width="70" height="14" rx="7" fill="#d5ac73"/>
+    <text x="94" y="292" fill="#285846" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700">LEASE + ADDENDA</text>
+  </g>
+
+  <path d="M333 412h56" stroke="#507866" stroke-width="5" stroke-linecap="round"/>
+  <path d="m381 402 16 10-16 10" fill="none" stroke="#507866" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g filter="url(#shadow)">
+    <rect x="404" y="228" width="360" height="365" rx="20" fill="#ffffff"/>
+    <text x="435" y="276" fill="#284f40" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700">EVIDENCE TO REVIEW</text>
+    <rect x="433" y="305" width="303" height="56" rx="11" fill="#eaf2ec"/>
+    <circle cx="459" cy="333" r="8" fill="#4c9b6d"/>
+    <text x="480" y="341" fill="#244638" font-family="Inter,Arial,sans-serif" font-size="18">Parse cited lease text</text>
+    <rect x="433" y="376" width="303" height="56" rx="11" fill="#eaf2ec"/>
+    <circle cx="459" cy="404" r="8" fill="#4c9b6d"/>
+    <text x="480" y="412" fill="#244638" font-family="Inter,Arial,sans-serif" font-size="18">Calculate exact costs</text>
+    <rect x="433" y="447" width="303" height="56" rx="11" fill="#eaf2ec"/>
+    <circle cx="459" cy="475" r="8" fill="#4c9b6d"/>
+    <text x="480" y="483" fill="#244638" font-family="Inter,Arial,sans-serif" font-size="18">Investigate + critique</text>
+    <text x="435" y="550" fill="#71847a" font-family="Inter,Arial,sans-serif" font-size="17">Unknown amounts stay unresolved.</text>
+  </g>
+
+  <path d="M775 412h51" stroke="#507866" stroke-width="5" stroke-linecap="round"/>
+  <path d="m818 402 16 10-16 10" fill="none" stroke="#507866" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g filter="url(#shadow)">
+    <rect x="842" y="229" width="294" height="364" rx="20" fill="#fffdf8"/>
+    <text x="872" y="277" fill="#284f40" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700">REVIEW REPORT</text>
+    <rect x="872" y="306" width="234" height="70" rx="10" fill="#e5f1e7"/>
+    <text x="891" y="337" fill="#285846" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700">KNOWN COSTS</text>
+    <text x="891" y="358" fill="#536f5d" font-family="Inter,Arial,sans-serif" font-size="16">Rent, fees, deposit</text>
+    <rect x="872" y="389" width="234" height="70" rx="10" fill="#fff0d8"/>
+    <text x="891" y="420" fill="#8a5d19" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700">NEEDS CLARIFICATION</text>
+    <text x="891" y="441" fill="#806844" font-family="Inter,Arial,sans-serif" font-size="16">Unknown or conflicting</text>
+    <rect x="872" y="472" width="234" height="70" rx="10" fill="#e6edf1"/>
+    <text x="891" y="503" fill="#3b6071" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700">SOURCE LINKS</text>
+    <text x="891" y="524" fill="#57727e" font-family="Inter,Arial,sans-serif" font-size="16">Questions to ask</text>
+  </g>
+  <text x="64" y="668" fill="#506b5e" font-family="Inter,Arial,sans-serif" font-size="17">System illustration · exact arithmetic and source checks run in code</text>
+</svg>

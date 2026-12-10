@@ -113,9 +113,16 @@ export function ProjectDialog({ project, onClose }) {
           </section>
           <section>
             <p className="section-kicker">System</p>
-            <h3>What I built</h3>
+            <h3>{project.team ? "What we built" : "What I built"}</h3>
             <p>{project.built}</p>
           </section>
+          {project.team ? (
+            <section className="case-wide">
+              <p className="section-kicker">Collaboration</p>
+              <h3>My contribution and the team</h3>
+              <p>{project.team}</p>
+            </section>
+          ) : null}
           <section className="case-wide">
             <p className="section-kicker">Technical decisions</p>
             <h3>Choices that shaped the work</h3>
@@ -182,7 +189,7 @@ export function ProjectDialog({ project, onClose }) {
 }
 
 export function ProjectLinks({ project, buttonStyle = false }) {
-  if (!project.repo && !project.artifact) return null;
+  if (!project.repo && !project.artifact && !project.secondaryLink) return null;
 
   return (
     <div className="project-links">
@@ -205,6 +212,17 @@ export function ProjectLinks({ project, buttonStyle = false }) {
           rel="noopener noreferrer"
         >
           {project.artifactLabel || "View artifact"}
+          {buttonStyle ? null : <span aria-hidden="true"> ↗</span>}
+        </a>
+      ) : null}
+      {project.secondaryLink ? (
+        <a
+          className={buttonStyle ? "button secondary" : "text-link"}
+          href={project.secondaryLink}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {project.secondaryLinkLabel || "Related work"}
           {buttonStyle ? null : <span aria-hidden="true"> ↗</span>}
         </a>
       ) : null}
